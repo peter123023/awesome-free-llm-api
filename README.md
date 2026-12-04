@@ -700,6 +700,15 @@
 - **接入**：`https://onomeo.com/v1`（OpenAI 兼容；2026-09-22 实测无 key 调用返回 401 `bad_key`，国内直连可通；2026-11-12 复核端点未变）
 - **状态**：⚠️ **机制待核实（2026-11-12）** — 站点改版后签到/问卷文案下线、premium 改为 `buyersOnly`，**当前是否仍存在无需付费的调用额度，本仓库无法证实**；2026-11-12 抓到的其他配置：`perMinute: 60`、`perAccountWindowMax: 30`、`perIpWindowMax: 60`、`windowMinutes: 300`（均较 9-27 记录的 60 / 120 收紧）、`training` 大量标 `trains`。在官方重新明示免费方式前，**建议不要把 Onomeo 当作稳定免费渠道**，索引中引用它的行请一并留意
 
+#### AnyAPI.ai
+
+- **官网**：https://anyapi.ai（[定价页](https://anyapi.ai/pricing) · [文档](https://docs.anyapi.ai)）
+- **免费形式**：永久免费层——Free 计划每日 **100,000 ₳nytokens**，每 24 小时重置，**不需要信用卡**；免费模型在网页 Playground 内不限量，API 调用从同一日额度中按模型扣除
+- **网页说明**：聚合网关，官方称覆盖 **400+ 模型**（Anthropic、OpenAI、Google、xAI、DeepSeek、Qwen、Moonshot、Z.ai 等）；按 **₳nytokens** 逐 token 计费，付费方案以美元标价：Developer \$19.90/月（100M ₳）、Pro \$95.90/月（500M ₳）、Enterprise \$279.90/月（1.5B ₳），按量付费最低 \$20；官方 FAQ 原文写明「All payments are final and non-refundable」，除法律要求或服务条款另有说明
+- **免费模型**：站点模型页中带 `-free` 后缀的 5 款（2026-11-04 从 sitemap 实测）：`google-gemma-3n-4b-free`、`inclusionai-ling-3-0-flash-fin-free`、`inclusionai-ling-3-0-flash-sante-free`、`qwen-qwen2-5-coder-32b-instruct-free`、`qwen-qwen3-8-27b-free`；定价页把免费档写成「All free models」——⚠️ 官方没有公布逐模型的免费白名单，完整清单以定价页和模型页为准
+- **接入**：`https://api.anyapi.ai/v1`（OpenAI 兼容；2026-11-04 实测无 key 请求 `/v1/models` 返回 401 `Invalid credentials`，说明端点存活）；同一主机 `https://api.anyapi.ai` 提供 Anthropic Messages 端点，Claude Code 可直接把 `ANTHROPIC_BASE_URL` 指向它
+- **状态**：Active（免费层）— 核实于 2026-11-04（⚠️ 没有公开状态页；根域 `anyapi.ai/v1/models` 返回 404，API 只在子域 `api.anyapi.ai` 上；域名 2025-05 启用，运营时间较短；免费额度 24 小时重置且不结转，取消订阅后订阅额度作废）
+
 #### Chutes ~~（已失效）~~
 
 ~~已失效（2026-11-12 再复核：**目录 19 款、全部标价、无一为 $0**；其中 11 款为 `-TEE` 变体，另有 `deepseek-ai/DeepSeek-V4.1-Flash-1017`、`Qwen/Qwen3.8-Max-0902`、`zai-org/GLM-5.3`、`tencent/Hy4` 等非 TEE 款，同样按量计费——DeepSeek V4 Flash 0731 $0.039/$1.25、Kimi K3 见目录）：`llm.chutes.ai/v1/models` 未发现任何免费端点；内容保留备查。~~
