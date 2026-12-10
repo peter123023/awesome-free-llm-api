@@ -3,7 +3,7 @@
 **English** | [Chinese](README.md)
 
 > Channel-first: every channel below lists its official site, free tier, and what the site itself says about free access. Looking for the free channels of a specific model? See the [Model Index](#model-index) for key models.
-> Last full live re-check: **2026-11-12** (pulled `/v1/models` and pricing for each channel, plus POST probes); **2026-11-14** added cheapllm.shop after a single-channel measurement. Free lineups rotate fast: older dates are kept per entry, "2026-11-12" marks that full re-check and "2026-11-14" marks the new entry.
+> Last full live re-check: **2026-12-10** (pulled `/v1/models` and pricing for each channel, plus POST probes); **2026-11-14** added cheapllm.shop; **2026-11-17** added OVHcloud / Inferbase / FreeInference. The BazaarLink catalog endpoint timed out repeatedly this round — its 11-12 record is kept and flagged. Free lineups rotate fast: older dates are kept per entry, and anything marked "2026-12-10" is a fresh measurement.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -61,7 +61,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 
 | Model | Free channel | Free tier | Context / Max output | Data policy | Notes |
 |-------|--------------|-----------|----------------------|-------------|-------|
-| **Glyph Cluster** | [BazaarLink](https://bazaarlink.ai) · [Vercel AI Gateway](https://vercel.com/ai-gateway) · [Kilo Gateway](https://kilo.ai) | free-tier $0 (`stealth/glyph-cluster`; on BazaarLink the free route is `stealth/glyph-cluster:free`) | 256K / unpublished | unpublished (BazaarLink catalog: `owned_by: stealth`, `zdr_available: false`; Kilo flags `mayTrainOnYourPrompts: true`) | ⚠️ Listed 2026-10-07; verified 2026-11-12: present and $0 in all three catalogs, but Vercel / BazaarLink need a key — **only Kilo returned 200 on a keyless POST**; no vendor name, no public benchmark; BazaarLink applies the shared free allowance (10 RPM / 60 weighted units per day without credit) |
+| **Glyph Cluster** | [BazaarLink](https://bazaarlink.ai) · [Vercel AI Gateway](https://vercel.com/ai-gateway) · [Kilo Gateway](https://kilo.ai) | free-tier $0 (`stealth/glyph-cluster`; on BazaarLink the free route is `stealth/glyph-cluster:free`) | 256K / unpublished | unpublished (BazaarLink catalog: `owned_by: stealth`, `zdr_available: false`; Kilo flags `mayTrainOnYourPrompts: true`) | ⚠️ Listed 2026-10-07; verified 2026-12-10: present and $0 in all three catalogs, but **all 11 Vercel zero-priced routes were cleared**; the BazaarLink catalog endpoint timed out this round — **only Kilo returned 200 on a keyless POST**; no vendor name, no public benchmark; BazaarLink applies the shared free allowance (10 RPM / 60 weighted units per day without credit) |
 
 > ℹ️ **Stealth codenames do get revealed**: Reflection's **Beam** (501B MoE) circulated as `cat-jam` (OpenCode) / `MissingNo` (Nous Portal) before its weights and identity went public on 2026-10-16, after which it became a named model (see [Global models](#global-models)). Stealth models are usually just **a temporary window before the reveal**; the reverse happens too — a model can disappear before it is ever revealed. The OpenCode Zen stealth pair (`space-bunny-free` and `big-pickle`) has been dropped from this table; see the endpoint notes below.
 
@@ -81,7 +81,6 @@ Stealth models are not like the other channels in this list. Up front, the prope
 
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
-| [NVIDIA NIM](https://build.nvidia.com) | permanent (no token cap), 40 RPM | Pros: official hosting, no card, no credits or daily cap, 1M context; Cons: SMS phone verification required, 40 RPM shared, queues at peak | Frequent timeouts |
 | [Token Harbor](https://tokenharbor.ai) | Within the free monthly allowance (renews on a 4-week rolling cycle) | Pros: small gateway, no card required, **the Free plan explicitly includes V4.1 Flash**; Cons: ⚠️ **region-blocked for Mainland China, Hong Kong and Macao**, requiring an overseas network; allowance undisclosed, renews every 4 weeks, gateway is young | Region-restricted |
 | ~~[Onomeo](https://onomeo.com/zh)~~ | ⚠️ mechanism unverified (2026-11-12) | ⚠️ The site has been redesigned: all check-in/survey copy is gone (embedded `survey: false`) and premium is flagged `buyersOnly: true`, so **no free entry path can currently be confirmed**. The old "8,409 credits/answer, ~23 answers off a 200k check-in" and the 9/22 figure of 1,473 are void — do not use them to estimate call counts |  |
 | [ModelScope](https://modelscope.cn) | within shared quota (2,000/day site-wide) | Pros: China-native, direct access without a proxy, OpenAI-compatible, the catalog carries `deepseek-ai/DeepSeek-V4.1-Flash` (verified in the catalog on 2026-10-12); Cons: low-quality free tier — shares the 2,000/day pool, ~500/day per model, Alibaba real-name, personal/non-commercial only | Low quality |
@@ -89,7 +88,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | [Zro (MoonMath)](https://zro.moonmath.ai) | free-tier daily allowance (`deepseek-v4.1-flash`, resets daily, amount unpublished) | Pros: first-party inference, OpenAI-compatible, zero request retention and no training, no payment needed, reachable directly from Mainland China; Cons: daily free amount unpublished, only the Flash models are free, one account per person (no multi-account farming), end-to-end unverified | Unverified |
 | [cheapllm.shop](https://cheapllm.shop) | limited-time free ($0 during beta, no rate limit; the ToS promises a permanent ≥5,000 / 1,000 tokens-per-hour allowance after beta) | Pros: signup is just email + password — no card, no phone, no email verification — and the key is issued immediately; OpenAI-compatible, reachable directly from Mainland China, no per-key rate limit; Cons: ⚠️ the legal notice leaves every operator detail blank, the service is about a week old with no third-party coverage, no SLA and accounts can be closed without reason, fallback inference providers may retain data for training, end-to-end unverified | Unverified |
 
-> ⚠️ **No official free tier** (paid only, off-peak $0.15/$0.60 per 1M). Ollama Cloud and OrcaRouter do not offer free V4.1. ✅ Five genuine "free tier" entry points: **NVIDIA NIM** (permanent free at 40 RPM, no card), **ModelScope** (within its daily free allowance, direct access from China), **BeatAPI** (limited-time `deepseek-v4.1-flash-free`, zero balance works but only 1 request/minute), **Zro** (a free daily allowance, zero retention) and **cheapllm.shop** ($0 during beta; the ToS promises a permanent allowance of ≥5,000 / 1,000 tokens per hour after beta); Token Harbor is region-blocked; ⚠️ **Onomeo was redesigned on 2026-11-12 with its check-in mechanism removed and its free entry path unverified**, so it is no longer counted here as "check-in credits".
+> ⚠️ **No official free tier** (paid only, off-peak $0.15/$0.60 per 1M). Ollama Cloud and OrcaRouter do not offer free V4.1. ✅ Verified 2026-12-10, there are **four genuine "free tier" entry points**: **ModelScope** (within its daily free allowance, direct access from China), **BeatAPI** (limited-time `deepseek-v4.1-flash-free`, zero balance works but only 1 request/minute), **Zro** (a free daily allowance, zero retention) and **cheapllm.shop** (beta $0, ToS promises ≥5,000/1,000 tokens per hour free after beta); ❌ **NVIDIA NIM has delisted `deepseek-ai/deepseek-v4.1-flash` — the 11-12 NIM free row is void**; Token Harbor is region-blocked; Onomeo's free path remains unverified.
 
 #### ~~DeepSeek V4 Pro~~ (official routing retired from 2026-09-14)
 
@@ -110,6 +109,8 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | [OpenCode Zen](https://opencode.ai/zen) | limited-time free (`deepseek-v4.1-flash-free`) | Pros: OpenCode's official gateway, no card, 1M context; Cons: ⚠️ verified 2026-10-24: the old `deepseek-v4-flash-free` is gone and the current id is `deepseek-v4.1-flash-free`, but **keyless calls return 403 `FreeTierError` — usable only inside the OpenCode client**; data may be used to improve the model during the free period, lineup flips back and forth | Client-locked |
 | [Hugging Face](https://huggingface.co) | $0.10 free inference credits/month, pay-as-you-go beyond | Pros: huge model catalog, OpenAI-compatible; Cons: only $0.10/month free credit, pay-as-you-go after (hard stop), rate-limited shared endpoint, no SLA | Tiny quota |
 | [ModelScope](https://modelscope.cn) | ~200 req/day | Pros: China-native, OpenAI-compatible, huge catalog; Cons: low-quality free tier — only ~200 req/day per model, shares a 2,000/day pool, Alibaba real-name, personal/non-commercial only | Low quality |
+| [Inferbase](https://inferbase.ai) | free tier (5,000 req/month + 100 managed req/day + $0.50/day managed usage, models ≤$2/M output) | Pros: OpenAI-compatible, no card, no time limit, `deepseek-v4-flash` in the managed free pool; Cons: signup key required, end-to-end untested, small allowance | Untested |
+| [FreeInference](https://freeinference.org) | email signup, no card, "generous" quota (unpublished) | Pros: run by Harvard MadSys Lab, OpenAI + Anthropic endpoints, includes `deepseek-v4-flash`; Cons: ⚠️ catalog pricing non-zero ($0.44/$1.32, not a $0 route), traffic logged for research, end-to-end untested | Untested |
 | [Intern InkStone Token Plan](https://discovery.intern-ai.org.cn/token-plan/home?tabIndex=0) | free monthly ink-dot allowance during the beta, converted to tokens (1 ink dot covers up to 50,000,000 tokens, priced with DeepSeek-V4-Flash) | Pros: the only model the platform explicitly names as its conversion baseline, official Shanghai AI Lab platform, monthly top-up, OpenAI + Anthropic protocols; Cons: ⚠️ the exact monthly ink-dot grant was never published, you must sign in to check your balance, "up to" 50,000,000 per dot (faster models burn it quicker), research-oriented platform |  |
 
 ### GLM family
@@ -147,6 +148,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | [Zhipu BigModel](https://open.bigmodel.cn) | permanently free, rate-limited only | Pros: official, permanently free, 200K context; Cons: small Flash models only, rate-limited |  |
 | [AIHubMix](https://aihubmix.com/models/free) | free tier (100 req/day after one-time $1 top-up) | Pros: subsidized free models, OpenAI-compatible, no card on signup; Cons: 10 trial calls only before top-up, 1M tokens/day shared across the free pool |  |
 | [OpenCode Zen](https://opencode.ai/zen) | limited-time free (in-client) | Pros: official OpenCode gateway, no card; Cons: limited-time, client-only, free lineup changes anytime |  |
+| [Inferbase](https://inferbase.ai) | free tier (5,000 req/month + 100/day + $0.50/day) | Pros: OpenAI-compatible, no card, includes `zai-glm-4-7-flash`; Cons: signup required, end-to-end untested, small allowance | Untested |
 
 > ⚠️ **GLM-4.7 is NOT in the NVIDIA NIM free lineup**: it appeared briefly in early September 2026 and was then removed; as of 2026-09-12 the only GLM newly added on NIM is `z-ai/glm-5.3-flash` — GLM-4.7 is still absent, so do not rely on it.
 
@@ -168,7 +170,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
-| — | **no free API channel** | ⚠️ Verified 2026-11-12: the xKiro AI catalog shrank from 97 to **69 models** and `access_tier: free` from 47 to **26**; **the entire Qwen lineup left the free tier** and none of the remaining free models is a Qwen. `qwen/qwen3-coder-plus` is gone from the catalog; the old free row is removed |  |
+| [xKiro AI](https://xkiro.com) | free tier (`qwen/qwen3-coder-plus:free`, `access_tier: free`) | Pros: 1M context, fills the coding-model gap; Cons: ⚠️ key required, end-to-end unverified; **verified 2026-12-10: the whole Qwen lineup is back in the free pool** (the 11-12 "all Qwen removed" state lasted only about four weeks) |  |
 
 #### Qwen3 Coder 480B
 
@@ -196,7 +198,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
-| — | **no free API channel** | ⚠️ Verified 2026-11-12: xKiro AI has removed `qwen/qwen3.8-max:free` and `qwen/qwen3.7-max:free`; no Qwen model is free there any more. The earlier "only free entry point to Qwen Max" claim is void |  |
+| [xKiro AI](https://xkiro.com) | free tier (`qwen/qwen3.8-max:free`, `qwen/qwen3.8-max-preview:free`, `qwen/qwen3.7-max:free`) | Pros: **the only stable free entry point to Qwen Max right now**, 1M context, third-party catalogs record 5M tokens/day; Cons: ⚠️ key required, end-to-end unverified; Qwen Max returned in full on 2026-12-10 after the 11-12 wipeout |  |
 
 #### Qwen3.8 Flash
 
@@ -206,6 +208,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 |------|------|------|------|
 | [Groq](https://console.groq.com) | 1,000 req/day | Pros: LPU ultra-fast inference (700+ tok/s); Cons: 30 RPM / 1,000 RPD, 8K TPM |  |
 | [AMD Token Factory](https://developer.amd.com.cn/radeon/tokenfactory) | limited-time free (Qwen3.8-Flash-Next) | Pros: official AMD hosting, ~$10/day; Cons: limited-time, high TTFT, rate-limited | High TTFT |
+| [OVHcloud](https://endpoints.ovhcloud.com) | anonymous keyless use (2 RPM), 400 RPM with a free token | Pros: EU-hosted by OVHcloud, GDPR, keyless POST verified 200, OpenAI-compatible; Cons: ⚠️ free during beta, catalog lists reference prices (anonymous calls are not billed today), may switch to paid anytime, 2 RPM is low, includes `Qwen3.8-27B` |  |
 
 #### Qwen3.6 27B
 
@@ -214,6 +217,8 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
 | [Groq](https://console.groq.com) | 1,000 req/day | Pros: LPU ultra-fast; Cons: 30 RPM / 1,000 RPD, 8K TPM |  |
+| [OVHcloud](https://endpoints.ovhcloud.com) | anonymous keyless use (2 RPM), 400 RPM with a free token | Pros: EU-hosted by OVHcloud, GDPR, keyless POST verified 200, OpenAI-compatible; Cons: ⚠️ free during beta, catalog lists reference prices (anonymous calls are not billed today), may switch to paid anytime, 2 RPM is low, includes `Qwen3.6-27B` |  |
+| [FreeInference](https://freeinference.org) | email signup, no card, "generous" quota (unpublished) | Pros: run by Harvard MadSys Lab, OpenAI + Anthropic endpoints, includes `qwen3.6-35b`; Cons: ⚠️ catalog pricing is non-zero (not a $0 route), quota unpublished, traffic logged for research, end-to-end untested | Untested |
 
 #### Qwen2.5 72B
 
@@ -278,7 +283,6 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
 | [AIHubMix](https://aihubmix.com/models/free) | free tier (100 req/day after one-time $1 top-up) | Pros: subsidized free models, OpenAI-compatible, no card on signup; Cons: 10 trial calls only before top-up, 1M tokens/day shared across the free pool |  |
-| [NVIDIA NIM](https://build.nvidia.com) | permanent (no token cap), 40 RPM | Pros: official hosting, no card, no credits or daily cap; Cons: SMS phone verification required, 40 RPM shared | Frequent timeouts |
 | [Intern InkStone Token Plan](https://discovery.intern-ai.org.cn/token-plan/home?tabIndex=0) | free monthly ink-dot allowance during the beta, converted to tokens (1 ink dot covers up to 50,000,000 tokens, priced with DeepSeek-V4-Flash) | Pros: official Shanghai AI Lab platform, monthly top-up, no card required, OpenAI + Anthropic protocols; Cons: ⚠️ the exact monthly ink-dot grant was never published, you must sign in to check your balance, ⚠️ unverified whether Kimi K2.6 is in the ink-dot free pool (the platform only names V4-Flash), research-oriented platform |  |
 
 #### Kimi K3
@@ -287,7 +291,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
-| ~~[NVIDIA NIM](https://build.nvidia.com)~~ | ⚠️ delisted (2026-10-24) | ⚠️ verified 2026-10-24: `integrate.api.nvidia.com/v1/models` no longer carries `moonshotai/kimi-k3` (Kimi on NIM is now down to `kimi-k2.6`); K3 currently has **no free API channel** and the official API is paid |  |
+| ~~[NVIDIA NIM](https://build.nvidia.com)~~ | ⚠️ no Kimi at all (2026-12-10) | ⚠️ None of the 33 NIM models is a `moonshotai/*` — K2.6 and K3 are both absent (11-12 still had `kimi-k2.6`, 12-10 swapped to `kimi-k3.1-pro` which is also delisted); K3 currently has **no free API channel** |  |
 
 #### StepFun Step 3.7 Flash
 
@@ -344,6 +348,8 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | [Groq](https://console.groq.com) | 1,000 req/day | Pros: LPU ultra-fast; Cons: 30 RPM / 1,000 RPD, 8K TPM |  |
 | [AIHubMix](https://aihubmix.com/models/free) | free tier (100 req/day after one-time $1 top-up) | Pros: subsidized free models, OpenAI-compatible, no card on signup; Cons: 10 trial calls only before top-up, 1M tokens/day shared across the free pool |  |
 | [NVIDIA NIM](https://build.nvidia.com) | permanent (no token cap, 20B only) | Pros: official hosting, no card, no credits or daily cap; Cons: SMS phone verification required, 40 RPM shared, only hosts gpt-oss-20b | Frequent timeouts |
+| [OVHcloud](https://endpoints.ovhcloud.com) | anonymous keyless use (2 RPM), 400 RPM with a free token | Pros: EU-hosted by OVHcloud, GDPR, keyless POST verified 200, OpenAI-compatible; Cons: ⚠️ free during beta, catalog lists reference prices (anonymous calls are not billed today), may switch to paid anytime, 2 RPM is low, includes `gpt-oss-120b` / `gpt-oss-20b` |  |
+| [Inferbase](https://inferbase.ai) | free tier (5,000 req/month + 100/day + $0.50/day) | Pros: OpenAI-compatible, no card, includes `openai-gpt-oss-120b` / `openai-gpt-oss-20b`; Cons: signup required, end-to-end untested, small allowance | Untested |
 
 > ⚠️ **GPT-OSS is no longer in the OpenRouter free lineup** (verified 2026-09-11).
 
@@ -353,10 +359,9 @@ Stealth models are not like the other channels in this list. Up front, the prope
 
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
-| [Vercel AI Gateway](https://vercel.com/ai-gateway) | limited-time zero-priced routes (`reflection/beam-free` and `reflection/beam`, both $0/$0) | Pros: served by Reflection itself, 1M context, adjustable reasoning effort, tool calling and structured outputs, zero data retention; Cons: ⚠️ limited-time, and the two ids behave differently — per the official note, the `-free` variant **stops serving when the free period ends** while the unsuffixed one silently rolls over to paid rates; using the free credit requires a payment method on file |  |
-| [OpenCode Zen](https://opencode.ai/zen) | limited-time free (`beam-free`, client-only) | Pros: official OpenCode gateway, no card; Cons: ⚠️ verified 2026-11-12, a keyless call returns 403 `RegionError` ("This model is not available in your country") — **only usable inside the OpenCode client**, with an additional regional block | Client-locked |
+| [Kilo Gateway](https://kilo.ai) | free-tier $0 (`reflection/beam-contributor`) | Pros: **no signup, no key, verified 200 with real content on a keyless POST (2026-12-10)**, OpenAI-compatible; Cons: ⚠️ `mayTrainOnYourPrompts: true`, 200 req/hr/IP counted per egress IP |  |
 
-> ⚠️ **Verified 2026-11-12: three channels left this section** — BazaarLink moved `reflection/beam` to paid pricing ($0.25/$1 per 1M) and dropped the `beam-free` zero-priced route; Kilo Gateway's `reflection/beam-free` now returns 404 "model does not exist" on a keyless call; Ollama Cloud has never published a starter free-model list and returns 401 without a key, so it is **not recorded as a free channel**. All three rows were removed per this repo's rules; Vercel AI Gateway and the externally unreachable OpenCode Zen are what remains.
+> ⚠️ **Verified 2026-12-10: this section churned again** — all 11 Vercel AI Gateway zero-priced routes were cleared (`beam` / `beam-free` are no longer $0), and OpenCode Zen dropped `beam-free` from its `-free` lineup; BazaarLink's `reflection/beam` remains metered; Ollama Cloud has never published a starter free-model list. **Only Kilo Gateway's `reflection/beam-contributor` is verified callable keylessly right now** (the 11-12 `reflection/beam-free` returns 404).
 
 > ⚠️ **Reflection's own API is a free public beta** (`https://api.reflection.ai/openai/v1`, model id `Beam-1.0-501B-A23B`), but **it publishes no per-token prices and you must register for a key**; on 2026-10-24 a keyless request was blocked at the edge with 403 (an HTTP-level block, not an auth response). Under this repo's rule that signup grants do not count, the official beta allowance is **not listed in the index**. On OpenRouter, `reflection/beam-1.0-501b-a23b` is **paid** ($0.25 / $1 per 1M) — don't confuse it with the free routes.
 
@@ -382,9 +387,9 @@ Stealth models are not like the other channels in this list. Up front, the prope
 
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
-| [OpenRouter](https://openrouter.ai) | `:free` (Ultra / 3.5 Lightning / 3.5 Super VL / 3 Nano Omni — 5 routes) | Pros: aggregated routing; Cons: 50 free req/day, lineup rotates anytime; ⚠️ verified 2026-11-12: **`nemotron-3-super-120b-a12b:free` and `nemotron-3.5-content-safety:free` left the zero-priced pool** — Super returned on 10-24 and lasted only 19 days |  |
+| [OpenRouter](https://openrouter.ai) | `:free` (Ultra / 3.5 Lightning / 3.5 Super VL / 3 Nano Omni — 4 routes) | Pros: aggregated routing; Cons: 50 free req/day, lineup rotates anytime; ⚠️ verified 2026-12-10: zero-priced routes fell from 5 to 4 |  |
 | [AIHubMix](https://aihubmix.com/models/free) | free tier (100 req/day after one-time $1 top-up) | Pros: subsidized free models, OpenAI-compatible, no card on signup; Cons: 10 trial calls only before top-up, 1M tokens/day shared across the free pool |  |
-| [Kilo Gateway](https://kilo.ai) | free-tier $0 (`:free` variants, now 5 Nemotron routes) | Pros: **no signup, no key**, anonymous access documented by the vendor, 200 req/hr/IP; `nvidia/nemotron-3.5-lightning:free` returned 200 keyless on 2026-11-12; Cons: ⚠️ several non-Nemotron free routes left that catalog in the same round (see the channel entry), and all free models flag `mayTrainOnYourPrompts: true` |  |
+| [Kilo Gateway](https://kilo.ai) | free-tier $0 (`:free` variants, now 4 Nemotron routes) | Pros: **no signup, no key**, anonymous access documented by the vendor at 200 req/hr/IP; Cons: ⚠️ verified 2026-12-10: free routes fell from 5 to 4, all flag `mayTrainOnYourPrompts: true` |  |
 | [NVIDIA NIM](https://build.nvidia.com) | permanent (no token cap), 40 RPM | Pros: NVIDIA's own flagship, no card, no credits or daily cap, 1M context; Cons: SMS phone verification required, 40 RPM shared, hosts Ultra/Lightning only (Super delisted) | Frequent timeouts |
 
 #### InKling / ~~Ling 3.0 Flash~~ (new OpenRouter free entries)
@@ -393,7 +398,9 @@ Stealth models are not like the other channels in this list. Up front, the prope
 
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
-| [OpenRouter](https://openrouter.ai) | `:free` (now just `inkling-2-small`) | Pros: 1M-context multimodal, aggregated routing; Cons: 50 free req/day, lineup rotates anytime; ⚠️ verified 2026-11-12: both old `inkling` / `inkling-small` routes left the zero-priced pool and the three Ling 3.0 Flash routes have not returned; two unrelated models joined the pool in the same round — see [Free Channels](#free-channels) |  |
+| [NVIDIA NIM](https://build.nvidia.com) | permanent free (no token cap, 40 RPM) | Pros: official hosting, no card, no credits or daily cap; Cons: SMS verification required, 40 RPM shared; verified 2026-12-10: catalog includes `thinkingmachines/inkling-2-mini` and `inkling-2-small` | Frequent timeouts |
+
+> ⚠️ Verified 2026-12-10: OpenRouter dropped `inkling-2-small:free` from its zero-priced pool; NIM added `inkling-2-mini` / `inkling-2-small` as free models and is now the only free entry point. The three Ling 3.0 Flash routes have not returned.
 
 #### Llama 3.3 70B
 
@@ -402,6 +409,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
 | [Cloudflare](https://developers.cloudflare.com/workers-ai) | distilled, 10K Neurons/day | Pros: low-latency edge; Cons: distilled not original, small daily quota |  |
+| [OVHcloud](https://endpoints.ovhcloud.com) | anonymous keyless use (2 RPM), 400 RPM with a free token | Pros: EU-hosted by OVHcloud, GDPR, keyless POST verified 200, OpenAI-compatible; Cons: ⚠️ free during beta, catalog lists reference prices (anonymous calls are not billed today), may switch to paid anytime, 2 RPM is low, includes full `Meta-Llama-3_3-70B-Instruct` |  |
 
 #### ~~Llama 4 Scout~~ (no longer in the OpenRouter free lineup)
 
@@ -428,6 +436,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | [OpenRouter](https://openrouter.ai) | `:free` (both 31B and 26B-A4B) | Pros: aggregated routing; Cons: 50 free req/day, lineup rotates anytime |  |
 | [AIHubMix](https://aihubmix.com/models/free) | free tier (100 req/day after one-time $1 top-up) | Pros: subsidized free models, OpenAI-compatible, no card on signup; Cons: 10 trial calls only before top-up, 1M tokens/day shared across the free pool |  |
 | [NVIDIA NIM](https://build.nvidia.com) | permanent (no token cap, 31B only) | Pros: official hosting, no card, no credits or daily cap; Cons: SMS phone verification required, 40 RPM shared, NIM hosts only `gemma-4-31b-it`, no 26B-A4B | Frequent timeouts |
+| [Inferbase](https://inferbase.ai) | free tier (5,000 req/month + 100/day + $0.50/day) | Pros: OpenAI-compatible, no card, includes `google-gemma-4-31b-it` / `google-gemma-4-26b-a4b-it`; Cons: signup required, end-to-end untested, small allowance | Untested |
 
 #### Whisper
 
@@ -436,6 +445,8 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
 | [Groq](https://console.groq.com) | 2,000 req/day | Pros: LPU ultra-fast transcription; Cons: 20 RPM / 2,000 RPD, audio-hours limited |  |
+| [OVHcloud](https://endpoints.ovhcloud.com) | anonymous keyless use (2 RPM), 400 RPM with a free token | Pros: EU-hosted by OVHcloud, GDPR, keyless POST verified 200, OpenAI-compatible; Cons: ⚠️ free during beta, catalog lists reference prices (anonymous calls are not billed today), may switch to paid anytime, 2 RPM is low, includes `whisper-large-v3` / `-turbo` |  |
+| [Inferbase](https://inferbase.ai) | free tier (5,000 req/month + 100/day + $0.50/day) | Pros: OpenAI-compatible, no card, includes `openai-whisper-large-v3`; Cons: signup required, end-to-end untested, small allowance | Untested |
 
 #### Embedding models
 
@@ -444,6 +455,9 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
 | [Cloudflare](https://developers.cloudflare.com/workers-ai) | 10K Neurons/day | Pros: low-latency edge; Cons: small daily quota |  |
+| [OVHcloud](https://endpoints.ovhcloud.com) | anonymous keyless use (2 RPM), 400 RPM with a free token | Pros: EU-hosted by OVHcloud, GDPR, keyless POST verified 200, OpenAI-compatible; Cons: ⚠️ free during beta, catalog lists reference prices (anonymous calls are not billed today), may switch to paid anytime, 2 RPM is low, includes `bge-m3` / `Qwen3-Embedding-8B` |  |
+| [Inferbase](https://inferbase.ai) | free tier (5,000 req/month + 100/day + $0.50/day) | Pros: OpenAI-compatible, no card, includes `qwen3-embedding-8b` etc.; Cons: signup required, end-to-end untested, small allowance | Untested |
+| [FreeInference](https://freeinference.org) | email signup, no card, "generous" quota (unpublished) | Pros: academic-run, includes `bge-m3`; Cons: ⚠️ traffic logged for research, quota unpublished, end-to-end untested | Untested |
 
 #### DeepSeek R1 / V3
 
@@ -455,7 +469,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | [OpenRouter](https://openrouter.ai) | `:free` rotates, may be absent | Pros: one API for many models; Cons: 50 free req/day (1,000 after $10), lineup rotates anytime |  |
 | ~~[ModelScope](https://modelscope.cn)~~ | ⚠️ gone from catalog (2026-11-12) | ⚠️ Verified 2026-11-12: the 38-model catalog no longer contains `deepseek-ai/DeepSeek-R1`; the old "~200 req/day" figure is void | Low quality |
 
-> ⚠️ **DeepSeek R1 / V3 are no longer on NVIDIA NIM**: removed from the NIM model list on 2026-09-11; re-checked 2026-09-27, the only DeepSeek models left on NIM are `deepseek-ai/deepseek-v4.1-flash` and `deepseek-coder-6.7b-instruct` — V4 Flash 0731 and V4 Pro 0813 have both been delisted.
+> ⚠️ **DeepSeek has left NVIDIA NIM entirely**: the 33-model catalog measured on 2026-12-10 contains no `deepseek-ai/*` at all (11-12 still had `deepseek-v4.1-flash` and `deepseek-coder-6.7b-instruct`). R1 / V3 are still absent from NIM; V4 Pro 0813 remains visible on ModelScope.
 
 #### DeepSeek R2
 
@@ -475,10 +489,10 @@ Stealth models are not like the other channels in this list. Up front, the prope
 - **Official site**: https://build.nvidia.com
 - **Free tier**: permanent (**no token cap / no credits**, 40 RPM shared site-wide, no daily cap)
 - **What the site says**: "100+ models free to call" — NVIDIA-hosted inference endpoints, sign up and go, no credit card. ⚠️ **The mechanism has changed: the old "~1,000 credits" allowance is gone.** NVIDIA's account verification dialog now reads *"Unlimited API requests without daily limits"* — there is no token quota any more, and **the only ceiling is roughly 40 RPM per key** (no official way to raise it on the free tier)
-- **Free models**: **`deepseek-ai/deepseek-v4.1-flash`**, **`z-ai/glm-5.3-flash`**, `moonshotai/kimi-k2.6`, `google/gemma-4-31b-it`, `nvidia/nemotron-3-ultra-550b-a55b` / `nemotron-3-super-120b-a12b` / `nemotron-3.5-lightning-30b-a3b`, `openai/gpt-oss-20b`, `mistralai/mistral-large` / `mistral-large-2-instruct` / `mistral-large-4-1t-a52b`, `poolside/laguna-xs-2.1`, `minimaxai/minimax-m3.1-flash`, `stepfun-ai/step-5-preview` and more (verify via `/v1/models`; ⚠️ re-checked 2026-11-12: **the non-flash `z-ai/glm-5.3` is gone**; V4 Flash 0731, V4 Pro 0813 and `moonshotai/kimi-k3` remain delisted)
+- **Free models**: the 33-model catalog measured on 2026-12-10 includes these chat-relevant IDs: `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash`, `moonshotai/kimi-k3.1-pro`, `google/gemma-3-12b-it` / `gemma-3-4b-it`, `nvidia/nemotron-3-ultra-550b-a55b` / `nemotron-3.5-lightning-30b-a3b` / `nemotron-3-nano-omni-30b-a3b-reasoning`, `poolside/laguna-xs-2.1`, `stepfun-ai/step-5-preview`, `thinkingmachines/inkling-2-mini` / `inkling-2-small`, `perplexity-ai/pplx-decider-v1.3`, `mistralai/mistral-large-4-1t-a52b`; the rest are embed / guard / safety / TTS models. ❌ **`deepseek-ai/*`, `kimi-k2.6`, `gemma-4-31b-it`, `openai/gpt-oss-20b` and `mistralai/mistral-large` have all left**
 - **Endpoint**: `https://integrate.api.nvidia.com/v1` (OpenAI-compatible)
 - **Sign-up requirement**: **SMS phone verification is mandatory** (the API key page shows a "We'll need to verify your phone number" modal and withholds the key until a one-time code is entered). ⚠️ Some country/region prefixes are not on the supported list and cannot register at all; NVIDIA states virtual numbers and borrowed SIMs violate its terms and risk account revocation
-- **Status**: Active — verified 2026-11-12 (`/v1/models` returns **84 models**, one fewer than the 85 on 10-24). Changes this round: ❌ the non-flash `z-ai/glm-5.3` left, leaving only `z-ai/glm-5.3-flash`; ✅ `minimaxai/minimax-m3.1-flash` and `stepfun-ai/step-5-preview` are still listed, as are `mistralai/mistral-large-4-1t-a52b` and `meta/muse-glimmer-30b`; ❌ `moonshotai/kimi-k3` has not returned. DeepSeek is still just `deepseek-ai/deepseek-v4.1-flash` and `deepseek-coder-6.7b-instruct` — **V4 Flash / V4 Pro have no free NIM tier**; Qwen / Ling are absent and GLM 5.2 / 5.1 / 4.7 have not returned. ⚠️ Model count alone hides roster churn — always check exact IDs
+- **Status**: Active — verified 2026-12-10 (`/v1/models` returns only **33 models**, down 51 from 84 on 11-12 — the steepest drop in any audit). ✅ Still listed: `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash`, `stepfun-ai/step-5-preview`, `poolside/laguna-xs-2.1`; ❌ left: `deepseek-ai/deepseek-v4.1-flash`, `deepseek-coder-6.7b-instruct`, `moonshotai/kimi-k2.6`, `google/gemma-4-31b-it`, `openai/gpt-oss-20b`, `mistralai/mistral-large` / `mistral-large-2-instruct`, `nvidia/nemotron-3-super-120b-a12b`; ✅ joined: `thinkingmachines/inkling-2-mini` / `inkling-2-small`, `perplexity-ai/pplx-decider-v1.3`, `moonshotai/kimi-k3.1-pro`. ⚠️ Every NIM row in the index must be re-checked against the catalog
 
 #### Google AI Studio
 
@@ -539,11 +553,29 @@ Stealth models are not like the other channels in this list. Up front, the prope
 - **Official site**: https://ollama.com ([pricing](https://ollama.com/pricing) · cloud model catalog: https://ollama.com/search?c=cloud)
 - **Free tier**: Free plan at $0, including a small starter allowance (refreshes monthly, does not roll over, **exact amount unpublished**) that **covers only the "starter models" subset**
 - **What the site says**: the pricing page states plainly — "Run models locally / Starter usage credits included / **Includes access to starter models** / Add credits to unlock **all** models". In other words, **the Free plan reaches only the starter subset; flagship models must be unlocked with purchased credits**. Pro is $20/mo ($60 credits included), Max $100/mo ($300 credits, 10 concurrent)
-- **Available models (require purchased credits)**: the cloud catalog measured **23 models** on 2026-11-12 — glm-5.3-flash, deepseek-v4.1-flash (incl. `:1017`), deepseek-v4-pro, gpt-oss:20b / 120b, mimo-v2.6-flash / pro, kimi-k2.6 / k2.7-code / k3 / k3.1-pro, muse-spark-open, glm-5.2 / 5.3, minimax-m3 / m3.1-flash, mistral-large-4, gemma4:31b, nemotron-3-super / ultra, clef:27b, beam (**every one is metered on the pricing page; none is $0**)
+- **Available models (require purchased credits)**: the cloud catalog measured **27 models** on 2026-12-10 — deepseek-v4.1-flash (incl. `:1017`), deepseek-v4-pro, glm-5.2 / 5.3 / 5.4 / 5.3-flash, kimi-k2.6 / k2.7-code / k3 / k3.1-pro, minimax-m3 / m3.1-flash, gpt-oss:20b / 120b, mimo-v2.6-flash / pro, mistral-large-4, gemma4:31b, nemotron-3-super / ultra, clef:27b, beam, ergo, inkling-2-small, hy4, muse-spark-open (**every one is metered, none is $0**)
 - **Endpoint**: `https://ollama.com/api/chat` (Ollama API; API key: https://ollama.com/settings/keys — **calling without a key returns `{"error":"Unauthorized"}`**)
-- **Status**: Active (**listed in no model free index**) — re-checked 2026-11-12: the cloud catalog grew from 20 to **23 models**, but the conclusion is unchanged. `/api/tags` is just the cloud catalog, not a free list; all 23 are metered with none at $0, and a keyless call to `beam` returns 401 `Unauthorized`. The FAQ says the Free plan includes only "a starter amount of usage for a smaller set of starter models", and **that starter list has never been published**, so this repo records no specific model as "free on Ollama Cloud". Free plan: 1 concurrent request, monthly allowance resets on the signup anniversary and does not roll over
+all 27 are metered with none at $0
 
 > ℹ️ **Strictly speaking this channel only partly meets the inclusion bar**: a free allowance exists but its size is unpublished, and **the official starter model list has never been published** — readers must check their own available models on the [settings page](https://ollama.com/settings). Most people signing in see only the local-model download entry on the Downloads page, which is expected — **cloud free allowances are not surfaced there**.
+
+#### OVHcloud AI Endpoints
+
+- **Official site**: [https://endpoints.ovhcloud.com](https://endpoints.ovhcloud.com) ([getting started](https://help.ovhcloud.com/csm/en-ie-ai-endpoints-getting-started?id=kb_article_view&sysparm_article=KB0064317); endpoint hosted at `oai.endpoints.kepler.ai.cloud.ovh.net`)
+- **Free tier**: free during Beta — **keyless anonymous calls (2 RPM)**, relaxed to **400 RPM** after signing up for a free token; no permanent-free promise, the pricing page lists reference prices but **anonymous and free-token calls are not billed today**, may switch to paid anytime
+- **What the site says**: OVHcloud's AI Endpoints (Beta), hosted in the EU and GDPR-compliant; the catalog spans text / multimodal / speech-to-text / TTS / embeddings / image generation, described as "open source models hosted in Europe"
+- **Free models**: 2026-12-10 verified `/v1/models` has **33 models**: `Qwen3.8-27B`, `Qwen3.6-27B` / `qwen3.6-35b-a3b`, `Qwen3.5-397B-A17B` / `Qwen3.5-9B`, `DeepSeek-V4.1-Flash-1017`, `gpt-oss-120b` / `gpt-oss-20b`, `Meta-Llama-3_3-70B-Instruct`, `Mistral-Small-3.2-24B-Instruct-2506`, `Qwen2.5-VL-72B-Instruct`, the `Olala-v1.0` series, `whisper-large-v3` / `-turbo`, NVIDIA Riva TTS (DE/EN/ES/IT), `bge-m3` / `Qwen3-Embedding-8B` / `bge-multilingual-gemma2`, `Qwen3Guard-Gen-8B` / `0.6B`, `stable-diffusion-xl-base-v10`. ⚠️ Most catalog `pricing` fields carry reference prices; **beta-period anonymous calls were not billed** — do not treat this as a long-term $0 promise
+- **Endpoint**: `https://oai.endpoints.kepler.ai.cloud.ovh.net/v1` (OpenAI-compatible; for anonymous use set `api_key` to anything or omit it, with a token use `Authorization: Bearer <token>`)
+- **Status**: Active (Beta free, **one of the few keyless verified-callable channels**) — verified 2026-12-10 (✅ anonymous `GET /v1/models` returns 200, 33 models; ✅ **keyless POSTs to `Qwen3.5-9B` and `Qwen3.8-27B` both returned 200 with real content**; ✅ reachable from China, no region block; ⚠️ the 21 models recorded on 11-17 have grown to 33;
+
+#### FreeInference
+
+- **Official site**: https://freeinference.org ([docs](https://doc.freeinference.org))
+- **Free tier**: email signup, no card; the quota is only described as "generous" (**exact number unpublished**), 429 when exceeded; no paid tier, no expiry
+- **What the site says**: run by the **MadSys Lab at Harvard SEAS** "for open-source, research and education"; offers both an OpenAI endpoint and a **native Anthropic endpoint** (Claude Code connects with two env vars, no proxy needed); keys start with `hyi-`
+- **Free models**: the catalog has **4 models**: `glm-5.3-flash`, `qwen3.6-35b` (1M context), `deepseek-v4-flash` (1M) and `bge-m3` (embeddings, 8K)
+- **Endpoint**: OpenAI `https://freeinference.org/v1`; Anthropic `https://freeinference.org/anthropic` (same key)
+- **Status**: Active (academic-run, **end-to-end untested**) — verified 2026-12-10 (✅ keyless `GET /v1/models` returns 200, 4 models; ✅ `glm-5.3-flash` joined since 11-17 — the earlier "GLM-5.3 Flash absent" note is void;
 
 ### China platforms
 
@@ -616,9 +648,9 @@ Stealth models are not like the other channels in this list. Up front, the prope
 - **Official site**: https://modelscope.cn
 - **Free tier**: permanent (free inference for all registered users, ~2,000 req/day total, 100~500 req/day per model)
 - **What the site says**: Alibaba DAMO's open model community — "free inference for all registered users"; DeepSeek-R1 ~200 req/day
-- **Free models**: the `api-inference` catalog measured **38 models** on 2026-11-12: `deepseek-ai/DeepSeek-V4.1-Flash` / `DeepSeek-V4.1-Flash-1017` / `DeepSeek-V4-Flash-0731` / `DeepSeek-V4-Pro`, `stepfun-ai/Step-3.7-Flash` / `Step-5-Preview`, `Qwen/Qwen3.5-122B-A10B` / `Qwen3.5-397B-A17B` / `Qwen3.8-Flash-Next`, `MiniMax/MiniMax-M3`, `ZhipuAI/GLM-4.7-Flash` / `GLM-5.2`, `moonshotai/Kimi-K3.1-Pro` and more; ❌ **Qwen3 Coder 480B, Qwen3 235B, Qwen2.5 72B and DeepSeek-R1 are not in the current catalog**
+the `api-inference` catalog measured **42 models** on 2026-12-10
 - **Endpoint**: `https://api-inference.modelscope.cn/v1` (OpenAI-compatible)
-- **Status**: Active — verified 2026-11-12 (⚠️ **this entry follows the live `api-inference` `/v1/models`, which returned 38 models that day**, one more than the 37 on 10-24): ✅ joined — `stepfun-ai/Step-3.7-Flash` (previously recorded here as "no free API", now corrected), `ZhipuAI/GLM-4.7-Flash`, `moonshotai/Kimi-K3.1-Pro` and others; ❌ `Qwen3 Coder 480B`, `Qwen3 235B`, `Qwen2.5 72B` and `DeepSeek-R1` are still absent. Requires an Alibaba Cloud account + real-name verification
+verified 2026-12-10 (⚠️ **this entry follows the live `api-inference` `/v1/models`, which returned 42 models that day**
 - **⚠️ Low-quality free tier**: only ~100–500 req/day per model, shares the 2,000 req/day total pool (busy days can be crowded out); personal / non-commercial use only; shared GPUs may queue, no SLA
 
 #### Intern InkStone Token Plan (墨点计划)
@@ -640,27 +672,27 @@ Stealth models are not like the other channels in this list. Up front, the prope
 - **Site**: [https://vercel.com/ai-gateway](https://vercel.com/ai-gateway) ([pricing](https://vercel.com/docs/ai-gateway/pricing) · [getting started](https://vercel.com/docs/ai-gateway/getting-started))
 - **Free tier**: The free tier includes **$5/month** (the clock starts on your first AI Gateway request), limited to **Free Tier eligible models**, with lower per-model rate limits than the paid tier; ⚠️ **Jev's limited-time promo ended on 2026-09-25 and is now pay-per-token**
 - **What the site says**: Vercel's managed gateway; the docs state "no markup and no platform fee on tokens" — provider list price, zero markup. On the free tier: "**To use free AI Gateway Credits, add a valid payment method to your team.**" (a payment method is required to enable free credits)
-- **Free models**: ~~`typesafe-ai/jev` (limited-time promo now over)~~ plus **zero-priced routes (which do not spend the $5 credit)** — the 2026-11-12 catalog of 507 models has **11 with both input and output priced at $0**: `reflection/beam` / `reflection/beam-free`, `nvidia/nemotron-3.5-lightning-free`, `stealth/glyph-cluster` (stealth model — see [Stealth Models](#stealth-models)), `humansand/ampersand-v0.1`, and six **speech-to-text** models (`elevenlabs/scribe-v2`, `microsoft/mai-transcribe-2`, `mistral/voxtral-mini-transcribe-3` / `voxtral-small-transcribe-3`, `openai/gpt-transcribe`, `spacexai/grok-stt`). ⚠️ **`minimax/minimax-m3.1-flash` has moved to paid pricing** ($0.15/$0.6 per 1M), `convaiinnovations/laya` no longer has $0 input, and `poolside/laguna-s-2.1-free` was delisted. Vercel still publishes no full whitelist; the zero-priced routes and the "$5 free credit" are two separate free mechanisms
+the 2026-12-10 catalog of 535 models has **zero routes with both input and output priced at $0** — all 11 zero-priced routes recorded on 11-12 (`reflection/beam` / `beam-free`, `nvidia/nemotron-3.5-lightning-free`, `stealth/glyph-cluster`, `humansand/ampersand-v0.1` and six speech-to-text models) were cleared. **Vercel now has only the $5/month free credit mechanism**
 - **Endpoint**: `https://ai-gateway.vercel.sh/v1` (OpenAI-compatible); ⚠️ **Jev must go through the Evaluation endpoint `POST /v1/evaluate`** with a `{model, state, questions}` body — it **cannot be called via `chat/completions`** (verified 2026-09-20: `/v1/evaluate` with the Jev model returns `Authentication failed`, i.e. the endpoint is correct but unauthenticated, whereas `/v1/evaluations` and `/v1/decisions` both return 404)
-- **Status**: Active ($5/month free tier + zero-priced routes) — verified 2026-11-12 (① **the Jev promo ended on 2026-09-25**, back to TypeSafe list price, so Jev is out of the free index; ② the free credit requires a valid payment method on file, but no top-up means no charge; ③ **once you buy credits, the account moves to the paid tier and the monthly $5 credit is gone for good**; ④ free-tier rate limits are lower, excess requests return 429; ⑤ **zero-priced routes do not consume the $5 credit**, but they are also time-limited — the MiniMax M3.1 Flash switch to paid pricing this round is a live example)
+- **Status**: Active ($5/month free tier, **zero-priced routes cleared**) — verified 2026-12-10 (① all 11 zero-priced routes were moved to paid or delisted; every Vercel zero-price row in the index was removed; ② the free credit requires a valid payment method on file but no top-up means no charge; ③ **buying credits permanently removes the monthly $5 credit**; ④ $5 credit remains valid, but the eligible-model list is controlled by the vendor)
 
 #### OpenRouter
 
 - **Official site**: https://openrouter.ai
 - **Free tier**: permanent (`:free` models, 50 req/day and 20 req/min; 1000/day after a $10 lifetime top-up)
 - **What the site says**: multi-model router exposing a `:free` lineup; `openrouter/free` auto-routes between them (⚠️ the widely-quoted "200 req/day" is outdated — the official limits page states 50/1000)
-- **Free models**: the 2026-11-12 check shows **16 zero-priced routes** (two are Google Lyria music generators and `openrouter/free` is an auto-router, so **13 usable text `:free` models**): `baidu/ernie-5.5-flash-preview:free`, `thinkingmachines/inkling-2-small:free`, `liquid/lfm-3-1.7b:free`, `recursive/flint-v1.0:free`, `nvidia/nemotron-3-ultra-550b-a55b:free` / `nemotron-3.5-lightning:free` / `nemotron-3.5-super-vl:free` / `nemotron-3-nano-omni-30b-a3b-reasoning:free`, `cohere/north-mini-code:free`, `dots-studio/dots-3-note-preview:free`, `liquid/lfm-2.5-2.6b:free`, `google/gemma-4-26b-a4b-it:free` / `gemma-4-31b-it:free` (**lineup rotates** — no DeepSeek / GLM / Qwen / MiniMax / Kimi / Ling in the free pool; check `openrouter.ai/models?max_price=0` before use)
+the 2026-12-10 check shows **14 zero-priced routes** (two are Google Lyria music generators and `openrouter/free` is an auto-router, so **11 usable text `:free` models**): `meta/muse-ember-1.1:free`, `~recursive/flint-latest:free`, `recursive/flint-v1.1:free`, `scaledown/toolcall:free`, `liquid/lfm-3-1.7b:free`, `nvidia/nemotron-3-ultra-550b-a55b:free` / `nemotron-3.5-lightning:free` / `nemotron-3.5-super-vl:free` / `nemotron-3-nano-omni-30b-a3b-reasoning:free`, `google/gemma-4-26b-a4b-it:free` / `gemma-4-31b-it:free` (⚠️ `baidu/ernie-5.5-flash-preview:free`, `thinkingmachines/inkling-2-small:free`, `recursive/flint-v1.0:free`, `cohere/north-mini-code:free` and `liquid/lfm-2.5-2.6b:free` all left)
 - **Endpoint**: `https://openrouter.ai/api/v1` (most model names need the `:free` suffix; ⚠️ the exception is `stealth/space-bunny-alpha`, which carries no suffix and is already priced at 0 — appending one returns 404. See [Stealth Models](#stealth-models))
-- **Status**: Active — verified 2026-11-12 (**468 models** in the catalog, **16 zero-priced routes**, down from 20 on 10-24): ✅ joined — `baidu/ernie-5.5-flash-preview:free`, `thinkingmachines/inkling-2-small:free`, `liquid/lfm-3-1.7b:free`; ❌ left — `thinkingmachines/inkling` / `inkling-small`, `nvidia/nemotron-3-super-120b-a12b:free` (back for only 19 days), `nvidia/nemotron-3.5-content-safety:free`, `xingchen-agi/xing4.0-29b-a4b:free`, `poolside/laguna-s-2.1` / `laguna-xs-2.1`. 50 req/day, 1,000 after a $10 top-up. ⚠️ The pool can swap four models in a week; "free on launch day" is a cold-start signal, not a promise — keep a fallback
+- **Status**: Active — verified 2026-12-10 (**474 models**, **14 zero-priced routes**, down from 16 on 11-12; six models swapped out in one month)
 
 #### Kilo Gateway
 
 - **Site**: https://kilo.ai (the official Kilo Code gateway; [docs](https://kilo.ai/docs))
 - **Free tier**: ✅ **anonymous access is officially supported** — the docs say "The gateway allows unauthenticated access for free models only. Anonymous requests are identified by IP address and are subject to rate limiting (**200 requests per hour per IP**)", i.e. **you can call every `:free` model without signing up or holding a key**
 - **Notes**: proxies the free pools of OpenRouter / NVIDIA / Poolside / Recursive and others behind one endpoint; paid models require sign-in (verified: 401 `PAID_MODEL_AUTH_REQUIRED`) while free models need no auth at all
-- **Free models**: the 2026-11-12 `/v1/models` check shows **383 models**, **12 with `isFree: true`**: `nvidia/nemotron-3-ultra-550b-a55b:free`, `nvidia/nemotron-3.5-lightning:free`, `nvidia/nemotron-3.5-super-vl:free`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `baidu/ernie-5.5-flash-preview:free`, `thinkingmachines/inkling-2-small:free`, `liquid/lfm-3-1.7b:free`, `dots-studio/dots-3-note-preview:free`, `cohere/north-mini-code:free`, `stealth/glyph-cluster` (stealth model — see [Stealth Models](#stealth-models)), `openrouter/free`, `kilo-auto/free`
+- **Free models**: the 2026-12-10 `/v1/models` check shows **475 models**, **13 with `isFree: true`**
 - **Endpoint**: `https://api.kilo.ai/api/gateway/v1` (OpenAI-compatible; `https://api.kilo.ai/api/gateway` works too)
-- **Status**: Active — verified 2026-11-12 (✅ **still the only channel in this repo confirmed reachable at 200 with no signup and no key**: keyless POSTs to `baidu/ernie-5.5-flash-preview:free`, `nvidia/nemotron-3.5-lightning:free` and `stealth/glyph-cluster` all returned 200; paid models return 401 `PAID_MODEL_AUTH_REQUIRED`; the docs still state the 200 req/hr/IP anonymous limit). ⚠️ Heavy churn in the free pool: `reflection/beam-free` (**now 404, model does not exist**), `recursive/flint-v1.0:free`, `poolside/laguna-*:free`, `liquid/lfm-2.5-2.6b:free` and `nvidia/nemotron-3-super-120b-a12b:free` have all left; `thinkingmachines/inkling-2-small:free` returns 403 "not available in your region". ⚠️ **All 12 free models flag `mayTrainOnYourPrompts: true`** — never send sensitive data; the limit is per egress IP, so shared exits contend with each other
+- **Status**: Active — verified 2026-12-10 (✅ **still the only channel in this repo confirmed keyless 200**: `stealth/glyph-cluster` and `reflection/beam-contributor` both returned 200 with real content; ⚠️ the 11-12 `baidu/ernie-5.5-flash-preview:free` now returns 404 "model does not exist"; 13 free routes in total, all flagging `mayTrainOnYourPrompts: true`)
 
 #### AIHubMix
 
@@ -676,18 +708,18 @@ Stealth models are not like the other channels in this list. Up front, the prope
 - **Official site**: [https://opencode.ai/zen](https://opencode.ai/zen) ([pricing](https://opencode.ai/docs/zen/))
 - **Free tier**: limited-time free models (Beam, Flint 40B, MiMo-V2.6-Flash, Nemotron 3.5 Super VL / Lightning, DeepSeek V4.1 Flash, GLM-5.3 Flash, MiniMax M3.1 Flash, LongCat 2.5, Iceman, Inkling 2 Small — $0 across input, output and cache reads/writes; the lineup rotates roughly every two weeks)
 - **What the site says**: OpenCode's official model gateway; the pricing page explicitly marks the free models as Free and notes they are "available for a limited time while the team collects feedback"; **the platform itself is not free** — the full DeepSeek / GLM / Kimi / Qwen editions are pay-per-token
-- **Free models**: the 2026-11-12 `/v1/models` check still shows **85 models**, but **11 `-free` entries** (plus the unsuffixed `big-pickle`): `beam-free`, `flint-40b-free`, `mimo-v2.6-flash-free`, `nemotron-3.5-super-vl-free`, `nemotron-3.5-lightning-free`, `deepseek-v4.1-flash-free`, `glm-5.3-flash-free`, `minimax-m3.1-flash-free`, `longcat-2.5-free`, `iceman-free`, `inkling-2-small-free`. ⚠️ **Four in, one out this round**: added minimax-m3.1-flash / longcat-2.5 / iceman / inkling-2-small, dropped `jev-1.13-free`; `space-bunny-free` is still absent
+- **Free models**: the 2026-12-10 `/v1/models` check shows **117 models** and **12 `-free` entries** (`big-pickle` remains free without the suffix)
 - **Endpoint**: `https://opencode.ai/zen/v1` (OpenAI-compatible; some models use `/messages` Anthropic or `/responses`)
-- **Status**: Active (limited-time, but **not callable from outside**) — verified 2026-11-12 (✅ 85 models, 11 `-free` entries; ⚠️ **the external endpoint still does not work**: `beam-free` returns 403 `RegionError` and `iceman-free` returns 429 `FreeUsageLimitError` ("Free models work in OpenCode") without a key — the same client-binding mechanism as the earlier 403 `FreeTierError`, just a different error code; a valid key also gets 403. In practice Zen's free tier only matters inside the OpenCode client)
+- **Status**: Active (limited-time, but **not callable from outside**) — verified 2026-12-10 (✅ 117 models, 12 `-free`; ⚠️ keyless `beam-free` returns 403 `RegionError`, `iceman-free` returns 429 `FreeUsageLimitError` — same client-lock mechanism as 11-12; useful only inside the OpenCode client)
 
 #### OrcaRouter
 
 - **Official site**: [https://www.orcarouter.ai](https://www.orcarouter.ai) ([docs](https://docs.orcarouter.ai))
 - **Free tier**: free pool rate-limited per workspace (allowance unpublished); **0% token markup** on the paid side (pass-through at upstream list price)
 - **What the site says**: an OpenAI-compatible LLM routing gateway with 200+ models behind one endpoint; free models are catalog models exposed under separate free IDs with identical weights/capabilities, running in an isolated rate-limited pool — **a saturated free model will not silently fall back to its paid counterpart**
-- **Free models**: re-checked 2026-11-12, `/v1/models` has **215 models** and **6 free routes**: `orcarouter/free` (difficulty-aware routing across the free pool), `z-ai/glm-5.3-flash-free`, `deepseek/deepseek-v4-flash-free`, `deepseek/deepseek-v4.1-flash-free`, `tencent/hy3-free`, `tencent/hy4-preview-free` (`deepseek-v4.1-flash-free` is 0 across all pricing fields; most of the others only price `request` at 0); ❌ `orca/orcaverify-text1.0-free` has left the catalog
+- **Free models**: the 2026-12-10 `/v1/models` check shows **211 models**, free entries remain **6**
 - **Endpoint**: `https://api.orcarouter.ai/v1` (OpenAI-compatible, no card required)
-- **Status**: Active (rate-limited) — verified 2026-11-12 (215 models / 6 free routes; on 2026-09-07 the free default switched from Qwen3.8-27B to GLM-5.3 Flash: quality 4→8, context 262K→1M, but TTFT 1.96s→7.66s and throughput 196→74 tok/s; ⚠️ unfunded accounts get a smaller daily allowance, `429 + Retry-After` means rate limiting while a 429 without that header means the prompt is too long; the vendor calls this best-effort, not production capacity)
+- **Status**: Active (rate-limited) — verified 2026-12-10 (211 models / 6 free routes, broadly stable vs 215 / 6 on 11-12 — one of the few channels without major churn this round)
 
 #### Onomeo
 
@@ -709,6 +741,15 @@ Stealth models are not like the other channels in this list. Up front, the prope
 - ~~**Free models**: newly released open models (whether DeepSeek V4 Flash is currently free here is **unconfirmed** — not listed in the index)~~
 - ~~**Endpoint**: see official docs~~
 - ~~**Status**: Active (quota can disappear anytime) — verified 2026-09-02~~
+
+#### Inferbase
+
+- **Official site**: https://inferbase.ai ([docs](https://inferbase.ai/docs))
+- **Free tier**: Free plan **$0/month, no time limit, no credit card** — 5,000 requests/month, including 100 managed requests/day plus `$0.50/day` of managed-model usage (limited to managed models priced ≤ $2/M output tokens); BYOK routing also available
+- **What the site says**: OpenAI-compatible inference gateway hosting open and mainstream models with bring-your-own-key routing; the free tier is quota-based rather than zero-price routes; keys start with `inf_`
+- **Free models**: 2026-11-17 verified `/v1/models` has **132 models**; free access is concentrated in the managed pool (≤$2/M output): `openai-gpt-oss-120b` / `openai-gpt-oss-20b`, `deepseek-v4-flash` / `deepseek-v4-flash-0731`, `google-gemma-4-31b-it` / `google-gemma-4-26b-a4b-it`, `zai-glm-4-7-flash`, `minimax-m3`, `moonshot-kimi-k2.6` / `k2.7-code`, `openai-whisper-large-v3`, `qwen3-embedding-8b` and image models (**exact free coverage requires signing in to the free tier**)
+- **Endpoint**: `https://api.inferbase.ai/v1` (OpenAI-compatible `POST /v1/chat/completions`)
+- **Status**: Active (quota-based free, **end-to-end untested**) — verified 2026-11-17 (✅ anonymous `/v1/models` returns 200, 132 models; ✅ keyless POST returns 401 `Not authenticated` (`inf_` key or JWT), endpoint is real; ✅ direct connection 1.3s; ⚠️ free access is quota-based and end-to-end calls untested; ⚠️ `$0.50/day` usage + 100 managed req/day is a small allowance, prototypes only)
 
 ### Limited-time free
 
@@ -776,18 +817,18 @@ Stealth models are not like the other channels in this list. Up front, the prope
 - **Site**: https://xkiro.com ([docs](https://docs.xkiro.com))
 - **Free tier**: a free tier (models flagged `access_tier: free` cost nothing), recorded by third-party catalogs as **5M tokens/day, free models only**; speaks both OpenAI `/v1/chat/completions` and Anthropic `/v1/messages`
 - **Notes**: aggregates Qwen / Cohere / Mistral / MiniMax / Meituan and more; free models are flagged `access_tier: free` in the catalog. ⚠️ **As of 2026-11-12 the Qwen lineup is gone entirely** — the remaining free set is Mistral, Cohere and Sensenova only
-- **Free models**: ⚠️ verified 2026-11-12, `/v1/models` **shrank from 97 to 69 models** and `access_tier: free` **from 47 to 26**, with **the entire Qwen lineup removed**. The 26 remaining free models are Mistral (`mistral-large-2512` / `medium-3.5` / `small-2603` / `devstral-medium` / `codestral-2508` / `ministral-*`), Cohere (`command-a` / `command-a-plus` / `command-a-reasoning` / `command-a-vision` / `command-r*` / `north-mini-code` / `north-small-translate` / `aya-*` / `tiny-aya-*`), `sensenova/sensenova-6.8-flash-lite` and `stealth/big-pickle`. ❌ `qwen3.8-max` / `qwen3.7-max` / `qwen3-coder-plus` and all other Qwen models have left the catalog
+verified 2026-12-10, `/v1/models` **rebounded from 69 to 142 models** and `access_tier: free` **from 26 to 42** — the full Qwen lineup is back
 - **Endpoint**: `https://api.xkiro.com/v1` (OpenAI-compatible; accepts either `Authorization` or `x-api-key`)
-- **Status**: Active (small gateway, **but the free roster collapsed**) — verified 2026-11-12 (⚠️ a key is still required: keyless POST returns 401 `Missing ClientApiKey`, end-to-end calls remain unverified; ⚠️ **this repo's earlier claim that xKiro was "the only free entry point to Qwen Max / Coder Plus" is void** — all Qwen free models disappeared within two weeks; catalog 97 → 69, free 47 → 26, faster churn than the OpenRouter free pool. The third-party "5M tokens/day" figure also needs re-verification)
+Active (small gateway, **free roster largely restored**) — verified 2026-12-10 (⚠️ key still required, keyless POST returns 401 `Missing ClientApiKey`, end-to-end unverified; ✅ Qwen free models returned in full after the 11-12 wipeout — catalog 69 → 142, free 26 → 42; ⚠️ a halving then doubling within one month means this is not a stable long-term free channel)
 
 #### BeatAPI
 
 - **Official site**: [https://beatapi.io](https://beatapi.io) ([pricing](https://beatapi.io/zh/pricing), [docs](https://docs.beatapi.io/zh))
 - **Free tier**: limited-time free models — the Free category whose ids end in `-free`, $0 per 1M tokens on both input and output; **no card, no top-up, callable on a zero balance**. Per-account limits: **2,000 successful requests/day**, plus **1 successful request per minute before the first top-up** and **10 per minute after any top-up** (regardless of amount). This pool is counted **separately** from the paid rate tiers, so free calls do not consume paid allowance
 - **What the site says**: a discounted reseller gateway (text/image/video models plus 1,000+ data APIs). The homepage advertises "4 models free for a limited time" and states: "each account can make 1 successful free call per minute before its first top-up, up to 10 after; the daily allowance is adjusted periodically. Free access is offered for a limited time and may be throttled or stopped. A top-up does not switch you to paid models automatically." The FAQ adds that free models "sit outside these tiers" and are counted in their own pool
-- **Free models**: ⚠️ **only 3 $0 models remain on 2026-11-12** (the keyless `POST /v1/capabilities/search` with `{"query":"free","kind":"model"}` returns `total: 3`): `deepseek-v4.1-flash-free`, `glm-5.3-flash-free`, `hy4-free`. ❌ All four others from the 11-02 check — `gemini-3.8-flash-free`, `minimax-m3.1-flash-free`, `jev-1.13-free`, `jev-1.14-free` — **have left**. The official `skill-refs/free-models.md` says the free lineup changes without notice and IDs must not be hardcoded; the homepage's "4 models free" copy is stale too
+- **Free models**: ⚠️ **still only 3 $0 models on 2026-12-10** (the keyless `POST /v1/capabilities/search` with `{"query":"free","kind":"model"}` returns `total: 3`): `deepseek-v4.1-flash-free`, `glm-5.3-flash-free`, `hy4-flash-free` (renamed from `hy4-free` on 11-12). ❌ All four others from the 11-02 check — `gemini-3.8-flash-free`, `minimax-m3.1-flash-free`, `jev-1.13-free`, `jev-1.14-free` — **have left**. The official `skill-refs/free-models.md` says the free lineup changes without notice and IDs must not be hardcoded; the homepage's "4 models free" copy is stale too
 - **Endpoint**: `https://api.beatapi.io/v1` (OpenAI-compatible: `/v1/chat/completions` and `/v1/responses`; also Anthropic `/v1/messages` and the Gemini-native format; text can also use `https://direct.beatapi.io`). Create a key in the dashboard after signing up; free models work on a zero balance
-- **Status**: Active (limited-time free, **end-to-end calls not verified by this repo**) — checked 2026-11-12 (✅ endpoint real: `/v1/models` returns `missing_api_key` without a key; ✅ the official `free-models.md` confirms no card / zero balance, 1 successful request per minute on free models before the first top-up (10/min after), and 429 responses carrying `retry_after_seconds`; ✅ reachable directly from Mainland China, no `region_blocked`; ⚠️ the free lineup went from 6 to 3 models in ten days; ⚠️ a small discount reseller launched in Oct 2026 with no SLA; ⚠️ the privacy policy says customer content is not used to train general models, but explicitly does not promise zero retention at every upstream)
+- **Status**: Active (limited-time free, **end-to-end calls not verified by this repo**) — checked 2026-12-10 (✅ endpoint real, keyless `/v1/models` returns `missing_api_key`; ✅ official `free-models.md` now also documents `requires_topup: true` meaning a never-topped-up account gets 403; ✅ reachable from Mainland China; ⚠️ free lineup is 3 models on both 11-12 and 12-10 but `hy4-free` was renamed to `hy4-flash-free`; ⚠️ a discount reseller launched Oct 2026, no SLA)
 
 #### Zro (MoonMath)
 
@@ -796,7 +837,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 - **What the site says**: MoonMath.ai's first-party private inference service for coding agents, marketed as "Private / Uncensored models". The pricing page states: "Free plan for Flash models. $0 per month. included daily usage. Free daily usage on GLM-5.3 Flash and DeepSeek V4.1 Flash. Resets every day," alongside "OpenAI-compatible API", "Zero request retention" and "No training on requests". Paid plans: Pro $20/month (with $40 usage), Max $60/month (with $120 usage); usage packs from $5, expiring after 90 days
 - **Free models**: the free tier covers the two Flash models `deepseek-v4.1-flash` and `glm-5.3-flash`; paid-only models on the same platform — `glm-5.3`, `dolly1-security`, `dolly2-security` (the last two are "uncensored" security models) — are not on the free tier
 - **Endpoint**: `https://zro.moonmath.ai/v1` (OpenAI-compatible `/v1/chat/completions` and `/v1/responses`); Anthropic Messages uses the base `https://zro.moonmath.ai`; `Authorization: Bearer sk-...`; every request authenticates and routes through an EU gateway, with inference running in the EU or US
-- **Status**: Active (free tier, **end-to-end calls not verified by this repo**) — re-checked 2026-11-12 (✅ `/v1/models` still returns 401 `auth_error` without a key, endpoint real; ✅ reachable from Mainland China; ✅ pricing page still states a $0/month Free plan with a daily allowance covering `deepseek-v4.1-flash` and `glm-5.3-flash`, plus zero request retention and no training; ⚠️ **the exact daily allowance is still unpublished**; ⚠️ one account per person, young site with no SLA; ⚠️ the homepage fetch timed out this round, so the legal text was not re-read word by word)
+- **Status**: Active (free tier, **end-to-end calls not verified by this repo**) — re-checked 2026-12-10 (✅ endpoint real, `/v1/models` returns 401 `auth_error` without a key; ✅ reachable from Mainland China; ✅ Free plan $0/month with a daily allowance covering `deepseek-v4.1-flash` and `glm-5.3-flash`, zero request retention; ⚠️ exact allowance still unpublished, one account per person, no SLA)
 
 #### cheapllm.shop
 
@@ -805,7 +846,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 - **What the site says**: a single-model small gateway. The homepage reads "free, no rate limit" and "free during the beta, no credit card"; the pricing section (`#stall`) strikes through $0.005 / $0.001 / $0.14 and shows $0.00, and the FAQ says "yes, as long as the beta lasts". Signup is just email + password — no card, no phone number, no email verification — and `/api/signup` hands back an `sk-cheap-` key immediately
 - **Free models**: only `deepseek-v4.1-flash-1017`; the docs say any model name containing `deepseek` also routes to it, so tools with hardcoded model names work
 - **Endpoint**: `https://cheapllm.shop/v1` (OpenAI-compatible `POST /v1/chat/completions` and `GET /v1/models`; `Authorization: Bearer sk-cheap-...`). ⚠️ The homepage suggests `curl -fsSL https://cheapllm.shop/setup.sh | sh`, which rewrites the base URL in 40 local tools (Claude Code, Codex CLI, Cursor and others) — edit configs by hand instead, and do not run it on a production machine
-- **Status**: Active (limited-time free / small gateway, **end-to-end calls not verified by this repo**) — checked 2026-11-14 (✅ `GET /v1/models` returns 200 with only `deepseek-v4.1-flash-1017`; ✅ `POST /v1/chat/completions` returns 401 `invalid_api_key` without a key and 401 `not valid` with a bogus key, so the endpoint and auth layer are real; ✅ reachable directly from Mainland China; ⚠️ **every operator field the French LCEN requires on the legal notice page — name, legal form, registration number, address, phone, host — reads "not provided yet"**; ⚠️ domain registered 2026-03-28, first blog post 2026-11-08, terms updated 2026-11-12 — the service is about a week old with no third-party coverage; ⚠️ the ToS calls free access "a courtesy, not a right" and allows closing accounts, revoking keys or stopping the service without reason, with no SLA, while the homepage already warns of slowdowns from higher-than-expected demand; ⚠️ prompts are not written to disk, but when primary capacity is unavailable requests may go to fallback inference providers whose own terms can retain prompts and answers for model improvement, and the ToS allows swapping upstream providers without notice — the model behind the endpoint cannot be independently verified)
+- **Status**: Active (limited-time free / small gateway, **end-to-end calls not verified by this repo**) — checked 2026-12-10 (✅ `GET /v1/models` returns 200 with **2 models**: `deepseek-v4.1-flash-1017`, `qwen4-35b-a3b`; ✅ keyless POST returns 401 `invalid_api_key`; ⚠️ the legal-info page still lists operator name, legal form, registration number, address, phone and host as "not provided yet"; ⚠️ about one month old with no third-party reviews; ⚠️ ToS says free access is a favour, not a right — no SLA and no notice before termination; ⚠️ prompts are not stored by the primary provider, but overflow traffic goes to backups whose terms may retain data for training)
 
 ### Client-only free (no public API)
 
@@ -848,7 +889,7 @@ Full template and rules: [CONTRIBUTING.md](CONTRIBUTING.md).
 Known sources of drift, flagged explicitly in each entry:
 
 - **A "free tier" is not "free forever".** Google cut Gemini free quotas by ~80% in December 2025; others may follow.
-- **Free lineups churn more than you think.** OpenRouter's `:free` lineup measured **19 → 21 → 17 → 20 → 16** on 2026-09-11 / 09-20 / 09-27 / 10-24 / **11-12**; `nemotron-3-super-120b` returned for only 19 days before leaving again, and `inkling` / `inkling-small` were replaced by `inkling-2-small`. NVIDIA NIM went 82 → 80 → 85 → **84**, swapping members every round. OpenCode Zen's `-free` lineup went from 8 to 11 in two weeks (Jev 1.13 out, four in). **xKiro AI went 97 → 69 models and 47 → 26 free in two weeks, with the entire Qwen lineup zeroed out. BeatAPI went 6 → 3 free models in ten days. Vercel's MiniMax M3.1 Flash zero-priced route switched straight to paid.** A listed model may be gone by the time you read this — run one `curl` before relying on it.
+- **Free lineups churn more than you think.** OpenRouter's `:free` lineup measured **19 → 21 → 17 → 20 → 16 → 14** on 09-11 / 09-20 / 09-27 / 10-24 / 11-12 / **12-10**, swapping six models in one month. NVIDIA NIM went 82 → 80 → 85 → 84 → **33**, losing 51 models in one month with all `deepseek-ai/*` gone. **All 11 Vercel zero-priced routes were cleared on 12-10**, leaving only the $5/month credit. **xKiro AI halved then doubled** (97 → 69 → 142 models, free 47 → 26 → 42), with the entire Qwen lineup wiped on 11-12 and back on 12-10. OpenCode Zen's `-free` lineup went 8 → 11 → 12 with almost every member replaced. BeatAPI held at 3 free models but renamed `hy4-free` to `hy4-flash-free`. A listed model may be gone by the time you read this — run one `curl` before relying on it.
 - **"Limited-time free" can end without warning.** Promo APIs (e.g. B.AI's former limited-time tier) publish no end date.
 - **Some "free" tiers require a credit card**, a phone number, or real-name verification. Example: Vercel AI Gateway's $5/month free credit explicitly requires **a valid payment method on file** before it can be used (`To use free AI Gateway Credits, add a valid payment method to your team.`, verified 2026-09-20) — having a card on file does not mean being charged, but the barrier is real.
 - **Not every "free model" generates text.** Structured decision models like Jev (state plus typed questions in, choices/scores/probabilities out) are served over Evaluation or Decisions APIs and **cannot be used as chat models**; OpenAI-compatible chat/completions calling conventions usually do not apply.
