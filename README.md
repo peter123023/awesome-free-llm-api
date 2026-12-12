@@ -190,6 +190,7 @@
 | 免费渠道 | 免费形式 | 优势 / 限制 | API 质量 |
 |------|------|------|------|
 | ~~[魔搭 ModelScope](https://modelscope.cn)~~ | ⚠️ 已不在目录（2026-11-12） | ⚠️ 同上，`Qwen3-235B` 已不在当前 38 款目录，原「约 500 次/日」作废 |  |
+| [Ezkielyna](https://ezkielyna.store/en/free-models) | 累计充值满 $3 开通:30M token/日 | 优势:OpenAI 兼容、零余额可调、`qwen3-235b:free`（2507 版）;限制:需一次性累计充值 $3、20 RPM、全站 5B token/月共享池用完即暂停、印尼小型网关 |  |
 
 > ⚠️ **Qwen3 235B 已不在 OpenRouter 免费名单**（2026-09-11 实测）。
 
@@ -351,6 +352,7 @@
 | [NVIDIA NIM](https://build.nvidia.com) | 永久免费(不限 token,仅 20B) | 优势:官方托管、免绑卡、无积分/无日限;限制:需短信验证手机号,40 RPM 全站共享,仅托管 gpt-oss-20b | 经常超时 |
 | [OVHcloud](https://endpoints.ovhcloud.com) | 匿名免 key 直接用（2 RPM），注册 token 后 400 RPM | 优势:欧盟 OVHcloud 官方托管、GDPR、免 key 实测 POST 200、OpenAI 兼容;限制:⚠️ Beta 期免费、目录列有标价（匿名调用当前不计费）、随时可能转计费、2 RPM 很低、含 `gpt-oss-120b` / `gpt-oss-20b`|  |
 | [Inferbase](https://inferbase.ai) | 免费档内（5000 次/月 + 100 次/日 + $0.50/日） | 优势:OpenAI 兼容、免卡、含 `openai-gpt-oss-120b` / `openai-gpt-oss-20b`;限制:需注册、端到端未实测、额度小 | 未实测 |
+| [Ezkielyna](https://ezkielyna.store/en/free-models) | 累计充值满 $3 开通:30M token/日 | 优势:OpenAI 兼容、零余额可调、含 `gpt-oss-120b:free` / `gpt-oss-20b:free`;限制:需一次性累计充值 $3、20 RPM、全站 5B token/月共享池用完即暂停、印尼小型网关 |  |
 
 > ⚠️ **GPT-OSS 已不在 OpenRouter 免费名单**（2026-09-11 实测）。
 
@@ -392,6 +394,7 @@
 | [AIHubMix](https://aihubmix.com/models/free) | $1 开通:每日 100 次/1M token | 优势:平台补贴免费、OpenAI 兼容、免卡注册;限制:未充值仅 10 次试用;全免费模型共享额度,部分模型配额更低 |  |
 | [Kilo Gateway](https://kilo.ai) | 免费档 $0（`:free` 后缀款，现 4 款 Nemotron） | 优势:**免注册免 key**、官方明文支持匿名调用 200 次/小时/IP;限制:⚠️ 2026-12-10 免费款从此前 5 款降至 4 款，`mayTrainOnYourPrompts` 全部为 true |  |
 | [NVIDIA NIM](https://build.nvidia.com) | 永久免费(不限 token),40 RPM | 优势:官方自营旗舰、免绑卡、无积分/无日限、1M 上下文;限制:需短信验证手机号,40 RPM 全站共享,仅托管 Ultra/Lightning(Super 已下架) | 经常超时 |
+| [Ezkielyna](https://ezkielyna.store/en/free-models) | 累计充值满 $3 开通:30M token/日 | 优势:OpenAI 兼容、零余额可调、含 `nemotron-3-super-120b:free` / `nemotron-3-nano-30b:free`;限制:需一次性累计充值 $3、20 RPM、全站 5B token/月共享池用完即暂停、印尼小型网关 |  |
 
 #### InKling / ~~Ling 3.0 Flash~~（OpenRouter 新晋免费）
 
@@ -846,6 +849,15 @@
 - **免费模型**：仅 `deepseek-v4.1-flash-1017` 一款；文档称含 `deepseek` 字样的模型名也会路由到它，便于硬编码模型名的工具直接接入
 - **接入**：`https://cheapllm.shop/v1`（OpenAI 兼容 `POST /v1/chat/completions`、`GET /v1/models`；`Authorization: Bearer sk-cheap-...`）。⚠️ 首页引导 `curl -fsSL https://cheapllm.shop/setup.sh | sh`，该脚本会改写本机 40 个工具（Claude Code / Codex CLI / Cursor 等）的 base URL，建议手改配置、不要在生产机执行
 - **状态**：Active（限时免费 / 小型网关，**端到端未经本仓库实测**）— 核实于 2026-12-10（✅ `GET /v1/models` 返 200、目录从 1 款增至 **2 款**：`deepseek-v4.1-flash-1017`、`qwen4-35b-a3b`；✅ `POST /v1/chat/completions` 免 key 返 401 `invalid_api_key`，端点与鉴权层真实；⚠️ **法律信息页按法国 LCEN 应披露的运营者名称、法律形式、注册号、地址、电话、主机商全部是 "not provided yet"**，主体不透明；⚠️ 服务上线约一个月且全网无第三方评测；⚠️ ToS 写「免费访问是恩惠，不是权利」，可无理由封号 / 撤 key / 停服、无 SLA；⚠️ 提示词不落盘，但主容量不足时会转备用推理商，其条款可能保留提示与回答并用于改进模型）
+
+#### Ezkielyna
+
+- **官网**：https://api.ezkielyna.store（[Free Models 说明页](https://ezkielyna.store/en/free-models)、[文档](https://api.ezkielyna.store/docs/)）
+- **免费形式**：永久免费模型档——6 款 `:free` 模型输入/输出均 $0、零余额可调；**账户累计充值满 $3（一次性门槛，不消耗）才开通**；每账户 **30M token/日**（UTC+7 00:00 重置）、20 RPM；另有全站共享池 **5B token/月**，用完即全体暂停至次月 1 日
+- **网页说明**：印度尼西亚小型 API 网关（转售第三方推理服务）；说明页写明免费模型「cost nothing」、需「at least $3 of paid top-ups」、每日 30M token 上限
+- **免费模型**：`gpt-oss-120b:free`、`gpt-oss-20b:free`、`qwen3-235b:free`（Qwen3-235B-A22B-2507）、`nemotron-3-super-120b:free`、`nemotron-3-nano-30b:free`、`gemma-4-e2b:free`
+- **接入**：`https://api.ezkielyna.store/v1`（OpenAI 兼容）；需在控制台用「Free Models」分组单独建 key
+- **状态**：Active（小型网关）— 核实于 `2026-12-12`（✅ 6 款端到端调用 200、扣费 0；⚠️ 未充值满 $3 的账户调用返 401；⚠️ 免费模型无回退线路，上游失败直接报错；⚠️ 运营方即本条目提交者）
 
 ### 客户端内免费（无公开 API）
 

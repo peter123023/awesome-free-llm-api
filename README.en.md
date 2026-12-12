@@ -189,6 +189,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | Free channel | Free tier | Pros / Cons | API quality |
 |------|------|------|------|
 | ~~[ModelScope](https://modelscope.cn)~~ | ⚠️ gone from catalog (2026-11-12) | ⚠️ Same check: `Qwen3-235B` is not in the current 38-model catalog; the old "~500 req/day" figure is void |  |
+| [Ezkielyna](https://ezkielyna.store/en/free-models) | 30M tokens/day once paid top-ups reach $3 | Pros: OpenAI-compatible, works with a $0 balance, `qwen3-235b:free` (2507); Cons: needs $3 of paid top-ups once, 20 RPM, site-wide 5B tokens/month pool pauses the tier when used up, small Indonesian gateway |  |
 
 > ⚠️ **Qwen3 235B is no longer in the OpenRouter free lineup** (verified 2026-09-11).
 
@@ -350,6 +351,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | [NVIDIA NIM](https://build.nvidia.com) | permanent (no token cap, 20B only) | Pros: official hosting, no card, no credits or daily cap; Cons: SMS phone verification required, 40 RPM shared, only hosts gpt-oss-20b | Frequent timeouts |
 | [OVHcloud](https://endpoints.ovhcloud.com) | anonymous keyless use (2 RPM), 400 RPM with a free token | Pros: EU-hosted by OVHcloud, GDPR, keyless POST verified 200, OpenAI-compatible; Cons: ⚠️ free during beta, catalog lists reference prices (anonymous calls are not billed today), may switch to paid anytime, 2 RPM is low, includes `gpt-oss-120b` / `gpt-oss-20b` |  |
 | [Inferbase](https://inferbase.ai) | free tier (5,000 req/month + 100/day + $0.50/day) | Pros: OpenAI-compatible, no card, includes `openai-gpt-oss-120b` / `openai-gpt-oss-20b`; Cons: signup required, end-to-end untested, small allowance | Untested |
+| [Ezkielyna](https://ezkielyna.store/en/free-models) | 30M tokens/day once paid top-ups reach $3 | Pros: OpenAI-compatible, works with a $0 balance, includes `gpt-oss-120b:free` / `gpt-oss-20b:free`; Cons: needs $3 of paid top-ups once, 20 RPM, site-wide 5B tokens/month pool pauses the tier when used up, small Indonesian gateway |  |
 
 > ⚠️ **GPT-OSS is no longer in the OpenRouter free lineup** (verified 2026-09-11).
 
@@ -391,6 +393,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | [AIHubMix](https://aihubmix.com/models/free) | free tier (100 req/day after one-time $1 top-up) | Pros: subsidized free models, OpenAI-compatible, no card on signup; Cons: 10 trial calls only before top-up, 1M tokens/day shared across the free pool |  |
 | [Kilo Gateway](https://kilo.ai) | free-tier $0 (`:free` variants, now 4 Nemotron routes) | Pros: **no signup, no key**, anonymous access documented by the vendor at 200 req/hr/IP; Cons: ⚠️ verified 2026-12-10: free routes fell from 5 to 4, all flag `mayTrainOnYourPrompts: true` |  |
 | [NVIDIA NIM](https://build.nvidia.com) | permanent (no token cap), 40 RPM | Pros: NVIDIA's own flagship, no card, no credits or daily cap, 1M context; Cons: SMS phone verification required, 40 RPM shared, hosts Ultra/Lightning only (Super delisted) | Frequent timeouts |
+| [Ezkielyna](https://ezkielyna.store/en/free-models) | 30M tokens/day once paid top-ups reach $3 | Pros: OpenAI-compatible, works with a $0 balance, includes `nemotron-3-super-120b:free` / `nemotron-3-nano-30b:free`; Cons: needs $3 of paid top-ups once, 20 RPM, site-wide 5B tokens/month pool pauses the tier when used up, small Indonesian gateway |  |
 
 #### InKling / ~~Ling 3.0 Flash~~ (new OpenRouter free entries)
 
@@ -847,6 +850,15 @@ Active (small gateway, **free roster largely restored**) — verified 2026-12-10
 - **Free models**: only `deepseek-v4.1-flash-1017`; the docs say any model name containing `deepseek` also routes to it, so tools with hardcoded model names work
 - **Endpoint**: `https://cheapllm.shop/v1` (OpenAI-compatible `POST /v1/chat/completions` and `GET /v1/models`; `Authorization: Bearer sk-cheap-...`). ⚠️ The homepage suggests `curl -fsSL https://cheapllm.shop/setup.sh | sh`, which rewrites the base URL in 40 local tools (Claude Code, Codex CLI, Cursor and others) — edit configs by hand instead, and do not run it on a production machine
 - **Status**: Active (limited-time free / small gateway, **end-to-end calls not verified by this repo**) — checked 2026-12-10 (✅ `GET /v1/models` returns 200 with **2 models**: `deepseek-v4.1-flash-1017`, `qwen4-35b-a3b`; ✅ keyless POST returns 401 `invalid_api_key`; ⚠️ the legal-info page still lists operator name, legal form, registration number, address, phone and host as "not provided yet"; ⚠️ about one month old with no third-party reviews; ⚠️ ToS says free access is a favour, not a right — no SLA and no notice before termination; ⚠️ prompts are not stored by the primary provider, but overflow traffic goes to backups whose terms may retain data for training)
+
+#### Ezkielyna
+
+- **Official site**: https://api.ezkielyna.store ([Free Models page](https://ezkielyna.store/en/free-models), [docs](https://api.ezkielyna.store/docs/))
+- **Free tier**: permanent free-model tier — 6 `:free` models at $0 input/output, callable with a $0 balance; **unlocked once the account has at least $3 of paid top-ups in total (a one-time threshold, not consumed)**; **30M tokens/day per account** (resets 00:00 UTC+7), 20 RPM; plus a site-wide shared pool of **5B tokens/month** — when it runs out, the free tier pauses for everyone until the 1st
+- **What the site says**: a small Indonesian API gateway (resells third-party inference); the Free Models page says the models "cost nothing", require "at least $3 of paid top-ups", and caps use at 30M tokens/day
+- **Free models**: `gpt-oss-120b:free`, `gpt-oss-20b:free`, `qwen3-235b:free` (Qwen3-235B-A22B-2507), `nemotron-3-super-120b:free`, `nemotron-3-nano-30b:free`, `gemma-4-e2b:free`
+- **Access**: `https://api.ezkielyna.store/v1` (OpenAI-compatible); create a separate key in the "Free Models" group in the console
+- **Status**: Active (small gateway) — verified `2026-12-12` (✅ all 6 models answered 200 end-to-end with $0 charged; ⚠️ accounts below $3 of paid top-ups get 401; ⚠️ no fallback route for the free models, an upstream failure returns an error; ⚠️ submitted by the operator)
 
 ### Client-only free (no public API)
 
