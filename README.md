@@ -351,6 +351,7 @@
 | [NVIDIA NIM](https://build.nvidia.com) | 永久免费(不限 token,仅 20B) | 优势:官方托管、免绑卡、无积分/无日限;限制:需短信验证手机号,40 RPM 全站共享,仅托管 gpt-oss-20b | 经常超时 |
 | [OVHcloud](https://endpoints.ovhcloud.com) | 匿名免 key 直接用（2 RPM），注册 token 后 400 RPM | 优势:欧盟 OVHcloud 官方托管、GDPR、免 key 实测 POST 200、OpenAI 兼容;限制:⚠️ Beta 期免费、目录列有标价（匿名调用当前不计费）、随时可能转计费、2 RPM 很低、含 `gpt-oss-120b` / `gpt-oss-20b`|  |
 | [Inferbase](https://inferbase.ai) | 免费档内（5000 次/月 + 100 次/日 + $0.50/日） | 优势:OpenAI 兼容、免卡、含 `openai-gpt-oss-120b` / `openai-gpt-oss-20b`;限制:需注册、端到端未实测、额度小 | 未实测 |
+| [SambaNova Cloud](https://cloud.sambanova.ai) | 免费档 20 RPM / 20 RPD / 20万 token/日（仅 120B） | 优势:LPU 极速推理、官方 rate-limit 文档明列免卡免费档、OpenAI 兼容;限制:⚠️ 控制台 plans 页把 Free 档写作「绑卡购买额度」（与文档矛盾，需新号实测）、Preview 模型随时可能下架、无 20B |  |
 
 > ⚠️ **GPT-OSS 已不在 OpenRouter 免费名单**（2026-09-11 实测）。
 
@@ -438,6 +439,7 @@
 | [AIHubMix](https://aihubmix.com/models/free) | $1 开通:每日 100 次/1M token | 优势:平台补贴免费、OpenAI 兼容、免卡注册;限制:未充值仅 10 次试用;全免费模型共享额度,部分模型配额更低 |  |
 | [NVIDIA NIM](https://build.nvidia.com) | 永久免费(不限 token,仅 31B) | 优势:官方托管、免绑卡、无积分/无日限;限制:需短信验证手机号,40 RPM 全站共享,NIM 仅托管 `gemma-4-31b-it`,无 26B-A4B | 经常超时 |
 | [Inferbase](https://inferbase.ai) | 免费档内（5000 次/月 + 100 次/日 + $0.50/日） | 优势:OpenAI 兼容、免卡、含 `google-gemma-4-31b-it` / `google-gemma-4-26b-a4b-it`;限制:需注册、端到端未实测、额度小 | 未实测 |
+| [SambaNova Cloud](https://cloud.sambanova.ai) | 免费档 20 RPM / 20 RPD / 20万 token/日（仅 31B） | 优势:官方免费档、OpenAI 兼容;限制:⚠️ 控制台 plans 页写作「绑卡购买额度」（与文档矛盾）、Preview 随时可能下架、无 26B-A4B |  |
 
 #### Whisper
 
@@ -577,6 +579,15 @@
 - **免费模型**：目录实测 **4 款**：`glm-5.3-flash`、`qwen3.6-35b`（1M 上下文）、`deepseek-v4-flash`（1M）、`bge-m3`（嵌入，8K）。⚠️ 2026-12-10 新进 `glm-5.3-flash`（11-17 记录中「GLM-5.3 Flash 未出现在目录」已作废）；目录 `pricing` 字段**非零**，即**不是 $0 零价路由**，免费来自注册后的 generous 额度制
 - **接入**：OpenAI `https://freeinference.org/v1`；Anthropic `https://freeinference.org/anthropic`（同一 key）
 - **状态**：Active（学术机构自营，**端到端未实测**）— 核实于 2026-12-10（✅ `GET /v1/models` 匿名返 200、4 款；✅ 免 key POST 返 401 `Missing API key`，须注册拿 key；✅ 国内直连可达但偏慢；⚠️ 实验室**会记录 agent 流量用于研究**（已发表匿名化 agent traces），勿传隐私数据；⚠️ 额度数值与免费规则均未公开、目录标价非零，稳定性存疑）
+
+#### SambaNova Cloud
+
+- **官网**：https://cloud.sambanova.ai（[rate-limit 文档](https://docs.sambanova.ai/docs/en/models/rate-limits) · [plans 页](https://cloud.sambanova.ai/plans)）
+- **免费形式**：文档口径为免卡免费档（"Free Tier: Applied when there is no payment method linked with your account"）：每模型 20 RPM / 20 RPD / 20万 token/日；⚠️ **出入**：控制台 plans 页把 Free 档写作 "Add a payment method and purchase credits to run your first requests"，另有两份第三方实测（nejib1 FREE-TIER-CHANGELOG 2026-10、mvalentsev）记录免费档结束/要绑卡——以新号实测为准
+- **网页说明**：官方 rate-limit 文档原文 "Free Tier : Applied when there is no payment method linked with your account"、"All SambaCloud models are Preview models: they are intended for evaluation purposes and developer experimentation only, and should not be used in production environments. These models have limited capacity and may be removed at short notice."；免费档表仅两款模型（`gpt-oss-120b`、`gemma-4-31B-it`），**无 Llama / Qwen / DeepSeek**
+- **免费模型**：`gpt-oss-120b`、`gemma-4-31B-it`（免费档表仅此两款）；公开 `GET https://api.sambanova.ai/v1/models` 免鉴权返 200，另列 `GLM-5.3`、`MiniMax-M3.1-Flash`（带 per-token 标价，属按量付费，不是免费档）
+- **接入**：`https://api.sambanova.ai/v1`（OpenAI 兼容；模型 ID 原样小写/大小写敏感：`gpt-oss-120b`、`gemma-4-31B-it`）
+- **状态**：Active — 核实于 2026-12-17（✅ 官方 rate-limit 文档免费档表两款模型 20/20/200000；✅ 公开 `/v1/models` 免鉴权 200；⚠️ 控制台 plans 页要绑卡购买额度，与文档矛盾，第三方 10 月实测同此——新号未实测端到端）
 
 ### 中国平台
 
