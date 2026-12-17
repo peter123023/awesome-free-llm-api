@@ -350,6 +350,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | [NVIDIA NIM](https://build.nvidia.com) | permanent (no token cap, 20B only) | Pros: official hosting, no card, no credits or daily cap; Cons: SMS phone verification required, 40 RPM shared, only hosts gpt-oss-20b | Frequent timeouts |
 | [OVHcloud](https://endpoints.ovhcloud.com) | anonymous keyless use (2 RPM), 400 RPM with a free token | Pros: EU-hosted by OVHcloud, GDPR, keyless POST verified 200, OpenAI-compatible; Cons: ⚠️ free during beta, catalog lists reference prices (anonymous calls are not billed today), may switch to paid anytime, 2 RPM is low, includes `gpt-oss-120b` / `gpt-oss-20b` |  |
 | [Inferbase](https://inferbase.ai) | free tier (5,000 req/month + 100/day + $0.50/day) | Pros: OpenAI-compatible, no card, includes `openai-gpt-oss-120b` / `openai-gpt-oss-20b`; Cons: signup required, end-to-end untested, small allowance | Untested |
+| [SambaNova Cloud](https://cloud.sambanova.ai) | free tier 20 RPM / 20 RPD / 200K tokens/day (120B only) | Pros: LPU fast inference, official rate-limit docs list a no-card Free Tier, OpenAI-compatible; Cons: ⚠️ console plans page says "purchase credits" for the Free tier (contradicts the docs, needs a fresh-account test), Preview models may be removed at short notice, no 20B |  |
 
 > ⚠️ **GPT-OSS is no longer in the OpenRouter free lineup** (verified 2026-09-11).
 
@@ -437,6 +438,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | [AIHubMix](https://aihubmix.com/models/free) | free tier (100 req/day after one-time $1 top-up) | Pros: subsidized free models, OpenAI-compatible, no card on signup; Cons: 10 trial calls only before top-up, 1M tokens/day shared across the free pool |  |
 | [NVIDIA NIM](https://build.nvidia.com) | permanent (no token cap, 31B only) | Pros: official hosting, no card, no credits or daily cap; Cons: SMS phone verification required, 40 RPM shared, NIM hosts only `gemma-4-31b-it`, no 26B-A4B | Frequent timeouts |
 | [Inferbase](https://inferbase.ai) | free tier (5,000 req/month + 100/day + $0.50/day) | Pros: OpenAI-compatible, no card, includes `google-gemma-4-31b-it` / `google-gemma-4-26b-a4b-it`; Cons: signup required, end-to-end untested, small allowance | Untested |
+| [SambaNova Cloud](https://cloud.sambanova.ai) | free tier 20 RPM / 20 RPD / 200K tokens/day (31B only) | Pros: official free tier, OpenAI-compatible; Cons: ⚠️ console plans page implies a linked card (contradicts the docs), Preview may be removed at short notice, no 26B-A4B |  |
 
 #### Whisper
 
@@ -576,6 +578,15 @@ all 27 are metered with none at $0
 - **Free models**: the catalog has **4 models**: `glm-5.3-flash`, `qwen3.6-35b` (1M context), `deepseek-v4-flash` (1M) and `bge-m3` (embeddings, 8K)
 - **Endpoint**: OpenAI `https://freeinference.org/v1`; Anthropic `https://freeinference.org/anthropic` (same key)
 - **Status**: Active (academic-run, **end-to-end untested**) — verified 2026-12-10 (✅ keyless `GET /v1/models` returns 200, 4 models; ✅ `glm-5.3-flash` joined since 11-17 — the earlier "GLM-5.3 Flash absent" note is void;
+
+#### SambaNova Cloud
+
+- **Official site**: https://cloud.sambanova.ai ([rate-limit docs](https://docs.sambanova.ai/docs/en/models/rate-limits) · [plans page](https://cloud.sambanova.ai/plans))
+- **Free tier**: per the docs, a no-card Free Tier ("Free Tier: Applied when there is no payment method linked with your account"): 20 RPM / 20 RPD / 200K tokens/day per model; ⚠️ **discrepancy**: the console plans page shows the Free plan as "Add a payment method and purchase credits to run your first requests", and two third-party trackers (nejib1 FREE-TIER-CHANGELOG Oct 2026, mvalentsev) recorded the free tier ending / requiring a card — verify with a fresh account
+- **What the site says**: official rate-limit docs quote "Free Tier : Applied when there is no payment method linked with your account" and "All SambaCloud models are Preview models: they are intended for evaluation purposes and developer experimentation only, and should not be used in production environments. These models have limited capacity and may be removed at short notice."; the Free Tier table lists exactly two models (`gpt-oss-120b`, `gemma-4-31B-it`) — **no Llama / Qwen / DeepSeek**
+- **Free models**: `gpt-oss-120b`, `gemma-4-31B-it` (the only two in the Free Tier table); the public `GET https://api.sambanova.ai/v1/models` returns 200 without auth and also lists `GLM-5.3` and `MiniMax-M3.1-Flash` (per-token pay-as-you-go pricing, not free tier)
+- **Endpoint**: `https://api.sambanova.ai/v1` (OpenAI-compatible; model IDs are case-sensitive: `gpt-oss-120b`, `gemma-4-31B-it`)
+- **Status**: Active — verified 2026-12-17 (✅ official rate-limit docs Free Tier table: two models at 20/20/200000; ✅ public `/v1/models` returns 200 keyless; ⚠️ console plans page asks for a payment method, contradicting the docs — third-party Oct reports agree; end-to-end untested with a fresh account)
 
 ### China platforms
 
