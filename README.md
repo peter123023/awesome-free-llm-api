@@ -438,6 +438,7 @@
 | [AIHubMix](https://aihubmix.com/models/free) | $1 开通:每日 100 次/1M token | 优势:平台补贴免费、OpenAI 兼容、免卡注册;限制:未充值仅 10 次试用;全免费模型共享额度,部分模型配额更低 |  |
 | [NVIDIA NIM](https://build.nvidia.com) | 永久免费(不限 token,仅 31B) | 优势:官方托管、免绑卡、无积分/无日限;限制:需短信验证手机号,40 RPM 全站共享,NIM 仅托管 `gemma-4-31b-it`,无 26B-A4B | 经常超时 |
 | [Inferbase](https://inferbase.ai) | 免费档内（5000 次/月 + 100 次/日 + $0.50/日） | 优势:OpenAI 兼容、免卡、含 `google-gemma-4-31b-it` / `google-gemma-4-26b-a4b-it`;限制:需注册、端到端未实测、额度小 | 未实测 |
+| [CLōD](https://clod.io) | 永久免费（每天 50 次请求 / 200K token，与其他免费模型共享） | 优势:OpenAI 兼容、免卡、支持工具调用;限制:`clod/gemma-4-31b-it`,每次免费请求最多 8,000 输入 / 2,000 输出 token | 2026-12-20 实测通过 |
 
 #### Whisper
 
@@ -751,6 +752,15 @@
 - **免费模型**：2026-11-17 实测 `/v1/models` 共 **132 款**；免费集中在托管池（≤$2/M 输出），含 `openai-gpt-oss-120b` / `openai-gpt-oss-20b`、`deepseek-v4-flash` / `deepseek-v4-flash-0731`、`google-gemma-4-31b-it` / `google-gemma-4-26b-a4b-it`、`zai-glm-4-7-flash`、`minimax-m3`、`moonshot-kimi-k2.6` / `k2.7-code`、`openai-whisper-large-v3`、`qwen3-embedding-8b` 及图像模型等（**具体免费覆盖以登录后免费档为准**）
 - **接入**：`https://api.inferbase.ai/v1`（OpenAI 兼容 `POST /v1/chat/completions`）
 - **状态**：Active（额度制免费，**端到端未实测**）— 核实于 2026-11-17（✅ `/v1/models` 匿名返 200、132 款；✅ 免 key POST 返 401 `Not authenticated`（`inf_` key 或 JWT），端点真实；✅ 国内直连 1.3s；⚠️ 免费靠额度池、端到端调用未实测；⚠️ `$0.50/日` 用量 + 100 次/日托管请求额度偏小，只适合原型验证）
+
+#### CLōD
+
+- **官网**：[https://clod.io](https://clod.io)（[免费层说明](https://clod.io/free-cheap-ai) · [示例代码](https://github.com/lod-io/clod-examples)）
+- **免费形式**：永久免费层（permanent-free）：免费文本模型每天 **50 次请求、200K token**；另有每天 5 张免费图片、3 个免费视频
+- **网页说明**：官网写明注册和使用免费模型「no payment or card required」；免费请求不会扣费，达到每日上限时返回错误而不是转为付费
+- **免费模型**：`clod/gemma-4-31b-it`、`clod/qwen3p5-9b`、`clod/trinity-mini`（三者均支持工具调用）
+- **接入**：`https://api.clod.io/v1`（OpenAI 兼容）；另有远程 MCP 服务 `https://api.clod.io/mcp`
+- **状态**：Active — 核实于 2026-12-20（`GET /v1/models` 无需 key 返回 200；免费模型调用与工具调用实测通过）
 
 ### 限时免费
 
