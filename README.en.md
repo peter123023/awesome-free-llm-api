@@ -437,6 +437,7 @@ Stealth models are not like the other channels in this list. Up front, the prope
 | [AIHubMix](https://aihubmix.com/models/free) | free tier (100 req/day after one-time $1 top-up) | Pros: subsidized free models, OpenAI-compatible, no card on signup; Cons: 10 trial calls only before top-up, 1M tokens/day shared across the free pool |  |
 | [NVIDIA NIM](https://build.nvidia.com) | permanent (no token cap, 31B only) | Pros: official hosting, no card, no credits or daily cap; Cons: SMS phone verification required, 40 RPM shared, NIM hosts only `gemma-4-31b-it`, no 26B-A4B | Frequent timeouts |
 | [Inferbase](https://inferbase.ai) | free tier (5,000 req/month + 100/day + $0.50/day) | Pros: OpenAI-compatible, no card, includes `google-gemma-4-31b-it` / `google-gemma-4-26b-a4b-it`; Cons: signup required, end-to-end untested, small allowance | Untested |
+| [CLōD](https://clod.io) | Permanently free (50 requests / 200K tokens per day, shared across the free models) | Pros: OpenAI-compatible, no card, tool calling; Limits: `clod/gemma-4-31b-it`, up to 8,000 input / 2,000 output tokens per free request | Tested 2026-12-20 |
 
 #### Whisper
 
@@ -750,6 +751,15 @@ the 2026-12-10 check shows **14 zero-priced routes** (two are Google Lyria music
 - **Free models**: 2026-11-17 verified `/v1/models` has **132 models**; free access is concentrated in the managed pool (≤$2/M output): `openai-gpt-oss-120b` / `openai-gpt-oss-20b`, `deepseek-v4-flash` / `deepseek-v4-flash-0731`, `google-gemma-4-31b-it` / `google-gemma-4-26b-a4b-it`, `zai-glm-4-7-flash`, `minimax-m3`, `moonshot-kimi-k2.6` / `k2.7-code`, `openai-whisper-large-v3`, `qwen3-embedding-8b` and image models (**exact free coverage requires signing in to the free tier**)
 - **Endpoint**: `https://api.inferbase.ai/v1` (OpenAI-compatible `POST /v1/chat/completions`)
 - **Status**: Active (quota-based free, **end-to-end untested**) — verified 2026-11-17 (✅ anonymous `/v1/models` returns 200, 132 models; ✅ keyless POST returns 401 `Not authenticated` (`inf_` key or JWT), endpoint is real; ✅ direct connection 1.3s; ⚠️ free access is quota-based and end-to-end calls untested; ⚠️ `$0.50/day` usage + 100 managed req/day is a small allowance, prototypes only)
+
+#### CLōD
+
+- **Official site**: [https://clod.io](https://clod.io) ([free tier details](https://clod.io/free-cheap-ai) · [examples](https://github.com/lod-io/clod-examples))
+- **Free tier**: permanent free tier: **50 requests and 200K tokens per day** on the free text models; also 5 free images and 3 free videos per day
+- **What the site says**: sign-up and free models need "no payment or card required"; free requests are never billed, and at the daily limit the API returns an error instead of a paid response
+- **Free models**: `clod/gemma-4-31b-it`, `clod/qwen3p5-9b`, `clod/trinity-mini` (all three support tool calling)
+- **Access**: `https://api.clod.io/v1` (OpenAI-compatible); remote MCP server at `https://api.clod.io/mcp`
+- **Status**: Active — checked 2026-12-20 (`GET /v1/models` returns 200 without a key; free-model chat and tool calling tested live)
 
 ### Limited-time free
 
