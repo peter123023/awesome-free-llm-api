@@ -751,6 +751,15 @@ the 2026-12-10 check shows **14 zero-priced routes** (two are Google Lyria music
 - **Endpoint**: `https://api.inferbase.ai/v1` (OpenAI-compatible `POST /v1/chat/completions`)
 - **Status**: Active (quota-based free, **end-to-end untested**) — verified 2026-11-17 (✅ anonymous `/v1/models` returns 200, 132 models; ✅ keyless POST returns 401 `Not authenticated` (`inf_` key or JWT), endpoint is real; ✅ direct connection 1.3s; ⚠️ free access is quota-based and end-to-end calls untested; ⚠️ `$0.50/day` usage + 100 managed req/day is a small allowance, prototypes only)
 
+#### X-APIKEY
+
+- **Official site**: [https://x-apikey.com](https://x-apikey.com) ([Free Token](https://x-apikey.com/free-token) · [pricing catalog](https://x-apikey.com/api/pricing))
+- **Free tier**: permanent daily Free Token check-in (CAPTCHA): **100 requests/day** and **3,000,000 tokens/model/day** for `deepseek-v4.1-flash-1017` and `hy4-flash`; reset 00:00 UTC+7; referral bonus +50 requests and +2,000,000 tokens
+- **What the site says**: the official Free Token page states the daily check-in unlocks those two models for up to 100 requests/day and 3,000,000 tokens/model/day (reset 00:00 UTC+7); the credential is auto-issued at the OpenAI-compatible gateway `https://api.x-apikey.com/v1` (verified 2026-12-23)
+- **Free models**: `deepseek-v4.1-flash-1017` (1M context), `hy4-flash` (1M context)
+- **Endpoint**: `https://api.x-apikey.com/v1` (OpenAI-compatible)
+- **Status**: Active (permanent-free, daily reset) — verified 2026-12-23
+
 ### Limited-time free
 
 #### B.AI
