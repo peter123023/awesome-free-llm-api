@@ -757,9 +757,8 @@
 - **Endpoint**: `https://inferdex.dev/v1`（兼容 OpenAI / Anthropic / Gemini 格式）
 - **注册与门槛**: 邮箱验证即可申请 API Key，无需绑卡（[注册](https://inferdex.dev/signup) · [文档](https://inferdex.dev/docs)）
 - **永久免费模型**:
-  - `inferdex/muse-glimmer-1.5:free`（1M 上下文 / 65K 输出，100M tokens/天，1 并发；充值满 $5 提至 3 并发）
-  - `inferdex/muse-ember-1.1:free`（1M 上下文 / 65K 输出，100M tokens/天，1 并发）
-- **说明**: 同一个 API Key 同时支持 120+ 按量计费市场模型与限时免费模型（详见 [inferdex.dev/models](https://inferdex.dev/models)）。
+  - `inferdex/muse-ember-1.1:free`（1M 上下文 / 65K 输出，100M tokens/天，1 并发；充值满 $5 提至 3 并发）
+- **说明**: 同一个 API Key 同时支持 80+ 按量计费市场模型（详见 [inferdex.dev/models](https://inferdex.dev/models)）。
 
 ### 限时免费
 
